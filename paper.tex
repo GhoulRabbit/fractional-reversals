@@ -47,24 +47,26 @@
 \hypersetup{pdftitle={Order reversals at the boundary of price manipulation},pdfauthor={Zirun Nie}}
 
 \input{grid.tex}
+\input{localrows.tex}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Order reversals at the boundary\\[2pt] of price manipulation\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-14 December 2026 \quad Version 1.0
+15 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-How often must a trader change direction to detect a pricing inconsistency?
-Consider signed power impact of order $0<\delta<1$, decay $t^{\alpha-1}$ with $0<\alpha<1$, and a common cost on turnover and squared trading speed. At the critical cost, every nonzero square-integrable round trip loses money. A limiting optimizer mixes buys and sells on an interval around each nonzero global inventory extremum. Restricting the number of reversals to $n$ lowers the critical cost by order $n^{-\alpha}$, even with unrestricted timing and speed within each phase. Equal time steps achieve the same order. The proof bounds oscillation by the improvement available from swapping small fractions of orders. We also solve the permanent-impact problem with free terminal inventory. Applying its sharp constant on overlapping windows and certifying a lower bound with two rates per cell gives $0.02426354<s_*<0.06893707$ for Ritter's square-root example with decay $t^{-1/4}$. We give a convergent algebraic description of $s_*$ with an explicit error bound.
+How much does a fixed trading clock conceal in a test for price manipulation? We study signed power impact of order $0<\delta<1$, decay $t^{\alpha-1}$ with $0<\alpha<1$, and a common charge on turnover and integrated squared speed. Restricting a round trip to $n$ changes of direction lowers the critical charge by $L_{\rm rev} n^{-\alpha}+o(n^{-\alpha})$. Using $n$ equal time steps gives the same expansion with a strictly larger coefficient $L_{\rm grid}$. We give variational formulas for both coefficients and identify the limiting spacing of orders. At the unrestricted boundary every nonzero ordinary trip loses money. An optimizing distribution mixes buys and sells near each nonzero global inventory extremum. Averaging these distributions locally isolates a positive quadratic loss, even though the original impact cost is nonlinear and causal. For Ritter's square-root example with decay $t^{-1/4}$ we obtain $0.02426354<s_*<0.06893707$ by combining a certified trading schedule with a sharp permanent-impact inequality for open inventory.
 
 \section{What a finite trading test can miss}\label{sec:first}
 A trader can buy slowly and sell quickly. With concave instantaneous impact, the small purchases move the price more per share than the large sale does. The price may also fall back while the trader is buying. How much does decay protect the model against profitable trading if the trader can change direction many times?
 
 Take a period in which a trader buys at speed one for two thirds of the time and sells at speed two for the rest. The mean trading rate is zero. Under square-root impact the mean input to the price process is $(2-\sqrt{2})/3$. Dividing the period into shorter copies of itself leaves both means unchanged and reduces the inventory fluctuations. A subsequent sale can still feel the price increase. This observation explains why fast reversals can matter. It leaves a separate question. Would some well-chosen trip with just a few reversals do as well as any faster one, once we charge for turnover and high speeds?
 
-We show that every finite limit on reversals misses a band of profitable trips. The width of the band has a sharp power law. The difference is visible in the inventory data in Section~\ref{sec:transient}. In a test with 4,096 intervals, the trader is a net seller over part of the day while the mean input to the price is positive. Trading just the net volumes, interval by interval, turns a gross saving of $0.01034$ into a loss of $0.00665$. We prove that a discrepancy of signs is unavoidable close enough to the boundary.
+We show that every finite limit on reversals misses a band of profitable trips. How wide a band depends on what the limit counts. A trader may be allowed to change direction a hundred times, or to enter a rate on a hundred equal intervals. Even as a first approximation for large budgets the two tests give different answers. Choosing when to reverse direction eliminates a strictly positive fraction of the error. Short buys and sells can then be timed to sustain the price input.
+
+The choice of what to record matters too. In the 4,096-interval example in Section~\ref{sec:transient}, the trader is a net seller over part of the day while the mean input to the price is positive. Trading just the net volumes, interval by interval, turns a gross saving of $0.01034$ into a loss of $0.00665$. We prove that a discrepancy of signs is unavoidable close enough to the boundary.
 
 \subsection{The cost and its threshold}
 Time runs from 0 to 1. Prices and rates are normalized as in the power-law example of Ritter \cite[Section 3.4]{ritter}. A deterministic round trip is a real $v\in L^2(0,1)$ with $\int_0^1 v=0$. Write
@@ -107,6 +109,13 @@ Suppose each reversal costs a further flat amount $q$ in the same normalized uni
 The inequality $P\le \sa A^\delta B^{1-\delta}/\dec$ and $B\le\sqrt A$ bound $A+B$ uniformly on trips profitable at $s\ge\sa/2$. The saving after the common cost is at most $\eps(A+B)$. Divide by the lower bound on reversals from Theorem~\ref{th:main}. Conversely the grid trips constructed in Section~\ref{sec:grid} have $A+B$ bounded below and achieve a quotient above $\sa-\eps/2$ with at most $C'\eps^{-1/\alpha}$ cells. Dividing their savings by the number of reversals gives the other inequality.
 \end{proof}
 
+Our main result, Theorem~\ref{th:constants}, determines the first-order terms in \eqref{eq:gap}. In particular,
+\[
+        \lim_{n\to\infty}\frac{\sa-\gn}{\sa-\sn}
+                       =\frac{L_{\rm grid}}{L_{\rm rev}}>1 .
+\]
+The coefficients are minima over the same set of unrestricted optimizing distributions. A trader with flexible timing allocates reversals across the day and chooses the lengths of each buy and sell run. On a clock even one short buy must fill a tick. At some times in \emph{every} unrestricted optimizer that constraint has a strict cost. Theorem~\ref{th:patterns} gives the resulting order patterns, and Corollary~\ref{cor:exactfee} gives the leading coefficient for the fee in Corollary~\ref{cor:fee}.
+
 \subsection{A numerical benchmark and a way to compute the boundary}
 For a complementary approximation, allow the trader on each of $n$ equal cells to choose two rates of opposite weak signs and their time fractions. Average $v$ and $f(v)$ \emph{separately} before evaluating the bilinear profit, and average the two costs at the original rates. Let $\rn$ be the resulting threshold, with zero total mean volume. Section~\ref{sec:alg} explains how to interpret the fractions as limits of ordinary trips.
 
@@ -132,6 +141,8 @@ Gatheral \cite{gatheral} studied the restrictions imposed by the absence of dyna
 Ritter \cite[Theorem 3, Proposition 3 and Remark 2]{ritter} gave the scale reduction, derived the sharp permanent round-trip constant for square-root impact and reported $0.02100625<\sa<0.3567$ for the transient example. Sha \cite{sha} gives a Lean verification of the lower test at $0.02115426$ and an upper bound $37871/139968$. His comparison also gives $\sa<0.174$ using Ritter's permanent result. Our upper bound uses that same published result for the full interval and a new free-endpoint estimate on every shorter window. Using the free-endpoint estimate alone gives $\sa<0.076827$.
 
 The main difficulty with a lower bound on reversals is that two opposite trades can be separated by an arbitrarily short time. Counting time cells would miss this freedom. We first show that every optimizer in a space of local mixtures has a genuine two-rate interval. The crucial step is continuity of the mean speed there. We then compare a nearly optimal trip with the one obtained by exchanging small fractions of trades at two nearby times. The resulting estimate measures the cost of an oscillation at its own time scale. It applies even when some phases are arbitrarily short.
+
+Computing the coefficients requires more than a bound on oscillation. A direct expansion around a limiting optimizer leaves products of two different weakly convergent sequences. They need not have a common sign, and the factor $n^\alpha$ amplifies even small errors in the slow part of the trades. Section~\ref{sec:lower} uses an averaging rule that preserves the entire distribution of rates. At the scale of the fast trades the two signals then reduce to multiples of one binary choice. This makes it possible to use one-dimensional periodic energy inequalities locally. Section~\ref{sec:recover} matches the resulting lower bounds while keeping the inventory exactly balanced.
 
 
 \section{Local mixtures and compactness}\label{sec:relax}
@@ -380,7 +391,7 @@ First consider an optimal mixture with a positive global maximum of $U$. At the 
 \]
 Immediately to the right, $x$ stays positive. Since this is the last maximum, $u$ takes strictly negative values arbitrarily close on that side. Continuity gives an interval throughout which $u<0<x$. For a negative global minimum reverse the signs. At least one of the two cases applies.
 
-For the uniform statement first use optimizers at the maximizing scale. If no dyadic depth worked for all of them, choose for every depth $j$ an optimizer with no opposite-sign cell there. Pass to a limiting optimizer by Lemma~\ref{lem:compact}. On a closed subinterval of positive length inside its two-rate region, $u$ and $x$ have strict opposite signs. The convergence of both means there is uniform on a smaller subinterval. Indeed the two branches persist by Lemma~\ref{lem:H}. Starting from the common bounds there, the iteration in \eqref{eq:band} uses only uniform constants on successive interior intervals: the field estimates, multiplier bounds and first derivatives in \eqref{eq:R} are uniform at every step. A common $H^{\beta'}$ bound with $\beta'>1/2$ gives equicontinuity by Fourier inversion and Cauchy--Schwarz. Weak convergence identifies the limit. At large $j$ a whole cell lies inside this smaller interval, a contradiction.
+For the uniform statement first use optimizers at the maximizing scale. If no dyadic depth worked for all of them, choose for every depth $j$ an optimizer with no opposite-sign cell there. Pass to a limiting optimizer by Lemma~\ref{lem:compact}. On a closed subinterval of positive length inside its two-rate region, $u$ and $x$ have strict opposite signs. The convergence of both means there is uniform on a smaller subinterval. Indeed the two branches persist by Lemma~\ref{lem:H}. Starting from the common bounds there, the iteration in \eqref{eq:band} uses only uniform constants on successive interior intervals, thanks to the uniform field estimates, multiplier bounds and first derivatives in \eqref{eq:R} at every step. A common $H^{\beta'}$ bound with $\beta'>1/2$ gives equicontinuity by Fourier inversion and Cauchy--Schwarz. Weak convergence identifies the limit. At large $j$ a whole cell lies inside this smaller interval, a contradiction.
 
 Fix the resulting partition. If the stated quantitative assertion failed, take trips with quotients tending to $\sa$ and with no cell satisfying \eqref{eq:oppsign} for $c_0$ tending to zero. Rescale to the maximizing scale, which preserves that inequality and can only raise the quotient. Pass to a limiting optimizer. Cell integrals converge by weak convergence and the factors on the right stay bounded. This contradicts the strict opposite signs on one of its cells.
 \end{proof}
@@ -433,6 +444,498 @@ Integrate absolutely over distances below $1/n$, at cost at most $\|w\|_\infty n
  P_n-P=-\IP{u_n}{K(x_n-x)}-\IP{K^*(u_n-u)}{x}.
 \]
 Both terms are $O(n^{-\alpha})$ by \eqref{eq:prim}, while $A_n+B_n=A+B+O(1/n)$. This proves the upper bound in \eqref{eq:gap}. The middle inequality follows from the reversal count of a grid trip. Theorem~\ref{th:main} is proved.
+
+\section{Two different prices of finite resolution}\label{sec:constants}
+
+Suppose that purchases occupy one third of a short interval. A clock with unit ticks can repeat $+--$. It uses two reversals in three ticks. A trader with one reversal per unit time, free to choose its date, can instead buy for $2/3$ of a tick and sell for $4/3$. Both traders get the time shares exactly right. The second trader repeats the same pair of rates every two ticks instead of three. With power-law memory, the difference in period multiplies the local loss by $(3/2)^\alpha$.
+
+Two issues stand between this calculation and a comparison of the optimal tests. The best time shares can vary over the day, and two tests may favor different limiting optimizers. More importantly, the profit pairs a rate at one time with a different function of the rate at another. Even the sign of the loss from removing fast oscillations needs proof. We first state the constants, then deal with these issues in turn.
+
+\subsection{Two local costs}
+
+Write $V(y)=\{y\}(1-\{y\})$, where $\{y\}=y-\lfloor y\rfloor$. For $0\le p\le1$ define
+\begin{align}
+ R(p)&=2\Gamma(\alpha)\cos(\pi\alpha/2)
+   \sum_{j=1}^\infty\frac{\sin^2(\pi jp)}{(\pi j)^{2+\alpha}},\label{eq:Rloc}\\
+ G(p)&=\frac12\sum_{j=1}^\infty
+ (W_{j-1}-2W_j+W_{j+1})V(jp),\label{eq:Gloc}\\
+ W_j&=\int_0^1\int_0^1 |j+x-y|^{\alpha-1}\,\dd x\,\dd y
+ =\frac{|j+1|^{1+\alpha}-2|j|^{1+\alpha}+|j-1|^{1+\alpha}}
+ {\alpha(1+\alpha)}.\notag
+\end{align}
+The two series are uniformly convergent. For $j\ge3$ the second difference in \eqref{eq:Gloc} is $O(j^{\alpha-3})$ by two differentiations under the integral. We will show that $R$ prices one reversal per unit time and $G$ prices one decision per unit time. Both use centered buy indicators, with their local average $p$ removed.
+
+Let $\mathcal M$ be the set of nonzero unrestricted optimizing mixtures at $\sa$ in Lemma~\ref{lem:compact}. For $\mu\in\mathcal M$ put $C_\mu=A+B$. Use the continuous means from Theorem~\ref{th:mix}. Let $\Omega_\mu\subset(0,1)$ be the set where $u$ lies strictly between two minimizing rates in \eqref{eq:H}. On this set put
+\[
+ p=\frac{u-v_-}{v_+-v_-},\quad
+ d_v=v_+-v_-,\quad d_f=f(v_+)-f(v_-),\quad
+ w=d_v d_f .
+\]
+Indeed, the local branches and the displayed formula for $p$ extend continuously near any such point. Where $0<p<1$ the two branches must tie. These definitions agree on overlaps. Define $a_\mu=w R(p)$ and $b_\mu=w G(p)$ there and set both to zero elsewhere. They are bounded and measurable. At almost every point outside $\Omega_\mu$ the distribution is a point mass.
+
+\begin{theorem}\label{th:constants}
+For all $0<\alpha,\delta<1$, both scaled losses have limits. They satisfy
+\begin{align}
+ L_{\rm rev}
+ &=\lim_{n\to\infty} n^\alpha(\sa-\sn)
+ =\min_{\mu\in\mathcal M}
+ \frac{\left(\int_0^1 a_\mu^{1/(1+\alpha)}\right)^{1+\alpha}}{C_\mu},
+ \label{eq:asrev}\\
+ L_{\rm grid}
+ &=\lim_{n\to\infty} n^\alpha(\sa-\gn)
+ =\min_{\mu\in\mathcal M}\frac{\int_0^1 b_\mu}{C_\mu},
+ \qquad 0<L_{\rm rev}<L_{\rm grid}<\infty.
+ \label{eq:asgrid}
+\end{align}
+Take optimizing mixtures for the reversal budgets and a subsequence converging to $\mu$. This limit attains \eqref{eq:asrev}. Put mass $1/n$ at each interior break of a witnessing sign partition. These measures converge along that subsequence to
+\begin{equation}
+ \frac{a_\mu(t)^{1/(1+\alpha)}}{\int_0^1 a_\mu^{1/(1+\alpha)}}\,\dd t .
+ \label{eq:density}
+\end{equation}
+\end{theorem}
+
+The two minima may occur at different optimizers. Evaluating either one requires information about the optimizing time shares. The strict inequality holds without that information. It implies that to first order the clock needs $(L_{\rm grid}/L_{\rm rev})^{1/\alpha}$ times as many ticks as the freely timed test needs reversals to resolve the same small cost difference. For the clock this follows by bracketing every sufficiently large index by the two asymptotic bounds, without assuming monotonicity in the number of ticks.
+
+\subsection{The two cell problems}\label{sec:cell}
+
+Use microscopic time $y=nt$. On a circle of length $T$ write $g=\chi-p$ for a periodic buy indicator $\chi$ with mean $p$, and let
+\[
+ E_r(g)=\frac1T\int_0^T g(y)
+       \int_{\R}e^{-r|z|}g(y-z)\,\dd z\,\dd y,\qquad r>0 .
+\]
+Let $F_r(p,\rho)$ be this energy for a square wave of period $2/\rho$, buying on the first fraction $p$ of each period. Set $F_r(p,0)=2V(p)/r$. For the grid, use the words
+\begin{equation}
+ \chi_i=\lfloor (i+1)p+\tau\rfloor-\lfloor ip+\tau\rfloor,\qquad
+ \chi(y)=\chi_i\quad(i\le y<i+1).
+ \label{eq:word}
+\end{equation}
+At rational $p$ these are periodic. Denote their energy by $B_r(p)$. We will see that it is independent of the phase $\tau$ and has a continuous extension to all shares.
+
+
+\begin{lemma}\label{lem:cell}
+For an indicator with at most $\rho T$ jumps on a circle,
+\[
+ E_r(\chi-p)\ \ge\ F_r(p,\rho).
+\]
+For an indicator constant on unit cells of a circle of integer length,
+$E_r(\chi-p)\ge B_r(p)$. Equality is attained by the square wave at its own jump density and by \eqref{eq:word} on the grid. For $0<p<1$ and $\rho>0$,
+\begin{align}
+ c_\alpha'\int_0^\infty r^{-\alpha} F_r(p,\rho)\,\dd r
+    &=\rho^{-\alpha}R(p),\qquad c_\alpha'=\frac1{2\Gamma(1-\alpha)},\label{eq:LapF}\\
+ c_\alpha'\int_0^\infty r^{-\alpha} B_r(p)\,\dd r
+    &=G(p)\ \ge\ \frac{R(p)}{(2\min(p,1-p))^\alpha}.
+ \label{eq:LapB}
+\end{align}
+At $p=0,1$ both energies vanish. At $0<p<1$ the first integral diverges if $\rho=0$.
+\end{lemma}
+
+The periodic patterns in this lemma have precedents in one-dimensional ground-state theory. Giuliani, Lebowitz and Lieb \cite{gll} obtain simple periodicity at prescribed magnetization for reflection-positive interactions. The discrete pattern is the generalized Wigner lattice of Hubbard \cite{hubbard}. We give proofs for the normalizations and boundary conditions needed here. In particular, we will apply the inequalities on many small windows with different shares and with no prescribed endpoint phases.
+
+\begin{proof}
+For a nonconstant indicator with $2m$ jumps, write $l_i$ for the lengths of its runs and $b_i$ for the values of $g$ there. The Green function of $-\partial_y^2+r^2$ on the line is $e^{-r|y|}/(2r)$. Periodization or integration by parts therefore gives
+\[
+ E_r(g)=\sup_{h\in H^1_{\rm per}(0,T)}
+ \frac1T\int_0^T\left(2gh-\frac{|h'|^2+r^2 h^2}{2r}\right)\dd y .
+\]
+Give $h$ the same value $2d/r$ at every jump. Within run $i$, with coordinate $z$ measured from its center, take
+\[
+ h=\frac{2b_i}r+\frac{2(d-b_i)}r
+               \frac{\cosh(rz)}{\cosh(rl_i/2)} .
+\]
+Completing the square and integrating on each run gives the lower bound
+\begin{equation}
+ E_r(g)\ge\frac{2V(p)}r-
+       \frac4{Tr^2}\sum_i(d-b_i)^2\tanh(rl_i/2).
+ \label{eq:green}
+\end{equation}
+By concavity of $\tanh$ on the positive half-line the sum increases weakly if all $m$ runs of each sign are given their average length. In that case the choice of $d$ minimizing the sum makes the derivatives of $h$ agree on both sides of every jump. Indeed, the two signed quantities $(d-b_i)\tanh(rl_i/2)$ for neighboring runs add to zero. The test function then solves the periodic equation, giving equality for that pattern. With $\rho'=2m/T$, the bound is
+\[
+ F_r(p,\rho')=\frac{2V(p)}r-
+ \frac{2\rho'}{r^2}\frac{XY}{X+Y},\qquad
+ X=\tanh(rp/\rho'),\quad Y=\tanh(r(1-p)/\rho').
+\]
+It decreases with $\rho'$ since both $\rho'X$ and $\rho'Y$ increase. This proves the first assertion and continuity at zero density.
+
+For the grid replace $|j+x-y|^{\alpha-1}$ in $W_j$ by $e^{-r|j+x-y|}$ and denote the result by $W_j(r)$. Let $S_j$ be the average over starting indices of the square of the sum of $j$ successive centered entries. Thus $S_0=0$ and $S_1=V(p)$. The lag-$j$ correlation for $j\ge1$ is $(S_{j+1}-2S_j+S_{j-1})/2$. Summing by parts twice,
+\[
+ E_r(g)=\sum_{j\ge1}
+ \big(W_{j-1}(r)-2W_j(r)+W_{j+1}(r)\big)S_j .
+\]
+The series converges absolutely since $S_j\le j^2$ and
+$W_j(r)=e^{-(j-1)r}(1-e^{-r})^2/r^2$ for $j\ge1$.
+All coefficients from $j=2$ onward are positive. The first may have either sign, but $S_1$ is fixed. An integer-valued count of mean $jp$ has variance at least $V(jp)$, by comparing its square with the line through the squares at the adjacent integers. Every length-$j$ count in \eqref{eq:word} is one of those two integers. Consequently $B_r(p)$ is the series with $S_j=V(jp)$, continuous in $p$.
+
+For the continuum formula expand the periodic function in Fourier series. The multiplier for $E_r$ is $2r/(r^2+\xi^2)$, and
+\[
+ c_\alpha'\int_0^\infty\frac{2r^{1-\alpha}}{r^2+\xi^2}\,\dd r
+       =\Gamma(\alpha)\cos(\pi\alpha/2)|\xi|^{-\alpha}
+       \qquad(\xi\ne0)
+\]
+by the beta integral. The square wave has coefficients of modulus
+$|\sin(\pi jp)|/(\pi |j|)$ at frequencies $\pi j\rho$, $j\ne0$. This proves \eqref{eq:LapF}. Integrating the grid series gives \eqref{eq:Gloc} since $c_\alpha'\int_0^\infty r^{-\alpha}W_j(r)\,\dd r=W_j/2$. The first three kernel terms are individually integrable and all second differences from index two are nonnegative, so the interchange is justified. On a grid circle there are at most twice as many jumps as cells of the less frequent sign. Applying the continuum result to a periodic word proves \eqref{eq:LapB} at rational shares. Continuity gives the general case.
+\end{proof}
+
+For $p=1/k$, $k\ge2$ an integer, the word has a single positive cell in each period of length $k$. It is itself a square wave. Hence $G(1/k)=(k/2)^\alpha R(1/k)$, including the example at the start of this section.
+
+
+\subsection{How much of the clock loss comes from wasted reversals?}
+
+Suppose $0<p\le1/2$. The bound $G(p)\ge(2p)^{-\alpha}R(p)$ charges the clock just for the reversals it has to forgo. There is an additional loss unless $1/p$ is an integer. In fact, for a rational share in this range the word \eqref{eq:word} has single-cell positive runs. The negative runs have mean length $1/p-1$. If this is not an integer, concavity in \eqref{eq:green} is strict even after averaging many runs. More precisely, replace $\tanh(rl/2)$ on the negative runs by its piecewise linear interpolant on the integers. Jensen's inequality bounds its average by the interpolant at $1/p-1$, strictly below the original function. The coefficient $(d+p)^2$ in \eqref{eq:green}, with $d$ chosen for the equal-length comparison, is positive. The improvement is uniform for $r\in[1,2]$ and $p$ near any fixed share with nonintegral reciprocal. Rational approximation and integration give strictness there as well. Reflection treats $p\ge1/2$.
+
+The clock curve in Figure~\ref{fig:local} looks jagged near $1/3$. This effect persists at arbitrarily fine resolution. The free cost $R$ is continuously differentiable by \eqref{eq:Rloc}. The grid cost $G$ is Lipschitz and differentiable at every irrational share, but at each reduced fraction $k/q$ in $(0,1)$ its right derivative exceeds its left derivative by
+\[
+     \sum_{i=1}^\infty iq\big(W_{iq-1}-2W_{iq}+W_{iq+1}\big)>0.
+\]
+Indeed the summable bound on $j$ times the absolute second difference permits one-sided differentiation in \eqref{eq:Gloc}. The corner of $V(jp)$ contributes exactly when $q$ divides $j$. Related rational locking effects occur in the lattice model of Bak and Bruinsma \cite{bak}.
+
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=26cm,y=100cm,font=\small]
+\foreach \y in {.01,.02,.03,.04,.05}{
+ \draw[black!15] (0,\y)--(.50,\y);
+ \draw (0,\y)--(-.004,\y) node[left] {$0\y$};
+}
+\draw (0,.055)--(0,0)--(.505,0);
+\foreach \x in {1,2,3,4,5}{
+  \draw (\x/10,0)--(\x/10,-.001) node[below] {$0.\x$};
+}
+\node[below left] at (0,0) {$0$};
+\input{localplot.tex}
+\draw[thin] (.087,.049)--(.117,.041)--(.125,.034835);
+\node[anchor=south] at (.087,.049) {Clock $G$};
+\draw[thin] (.386,.022)--(.352,.026)--(.3125,.03435);
+\node[anchor=north] at (.386,.022) {Free $R$};
+\node at (.25,-.009) {Buy share $p$};
+\end{tikzpicture}
+\caption{Cost of a centered buy indicator at $\alpha=3/4$. Straight segments join evaluations at multiples of $1/240$. By symmetry the other half of the graph is obtained by reflection.}
+\label{fig:local}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Local cost at $\alpha=3/4$ with the common factor $w$ set to one}
+\label{tab:local}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Buy share $k/m$ & Free $R(p)$ & Clock $G(p)$ & One buy run in $m$ ticks\\
+\midrule
+\localrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $p=3/10$, grouping all the purchases together costs more than twice as much as distributing them on the clock (Table~\ref{tab:local}). The final column is $(m/2)^\alpha R(k/m)$ for the share in lowest terms. These are local costs before weighting by $w$ and allocating a day's reversals. They are not estimates of the optimal thresholds.
+
+Here is a way to certify the rounding without evaluating a transcendental function. For either periodic word, use the series \eqref{eq:Gloc} with $V(jp)$ replaced by its actual $S_j$. For a single run this gives the last column, which also determines the first. After $N\ge2$ terms the remainder lies between zero and
+\[
+     \tfrac12\max_{1\le j\le m} S_j\,(W_N-W_{N+1})
+\]
+by telescoping and periodicity. We use $N=262144$ and enclose all fourth roots by consecutive multiples of $10^{-23}$. A separate Fourier calculation checks the results, including the normalization of \eqref{eq:Rloc}.
+
+
+\section{A lower bound with the full local cost}\label{sec:lower}
+
+We work along a subsequence of either set of optimizing tests in Theorem~\ref{th:constants}. Write $s_n$ for its own threshold and retain a subsequence converging to $\mu\in\mathcal M$. In the grid problem a nonzero optimizer exists for large $n$ by compactness on the normalized finite-dimensional sphere. In the reversal problem we use the mixtures in Lemma~\ref{lem:compact}. In either case
+\[
+ D_n=(\sa-s_n)(A_n+B_n)=O(n^{-\alpha}).
+\]
+Write $\Omega=\Omega_\mu$. In the reversal problem let the measures placing mass $1/n$ at the interior breaks converge weakly to $\nu$ on $[0,1]$, taking a further subsequence as needed. Denote the density of its absolutely continuous part by $\rho$. Our aim is
+\begin{equation}
+ \liminf_{n\to\infty}n^\alpha D_n\ \ge\
+ \begin{cases}
+ \displaystyle\int_\Omega w R(p)\rho^{-\alpha}\,\dd t
+                   &\text{with a reversal budget},\\[3pt]
+ \displaystyle\int_\Omega w G(p)\,\dd t&\text{on the grid}.
+ \end{cases}
+ \label{eq:lower}
+\end{equation}
+A zero density on $\Omega$ incurs infinite cost there.
+
+\subsection{What is left after subtracting the mean}
+
+The following argument also applies to mixtures minimizing $J_{s_n}$ on a given sign partition, provided $s_n\to\sa$, they converge to $\mu\in\mathcal M$ with convergence of second moments, and their cost $D_n$ at $\sa$ is $O(n^{-\alpha})$. In this case the equality defining $D_n$ above is replaced by $D_n=J_{s_n}+(\sa-s_n)(A_n+B_n)$. We use this observation for fees per reversal.
+
+On compact subintervals of $\Omega$ the rates in the reversal problem take the form
+\begin{equation}
+ u_n=v_{-,n}+\chi_n(v_{+,n}-v_{-,n}),\qquad
+ x_n=f(v_{-,n})+\chi_n(f(v_{+,n})-f(v_{-,n})).
+ \label{eq:binary}
+\end{equation}
+Indeed Lemma~\ref{lem:H} applies to a minimum on a fixed partition by the same first variation. Both half-line minima are strictly negative there, and the permitted sign specifies the only rate. The branches converge uniformly to $v_\pm$. Thus $\chi_n$ is a binary indicator converging weakly to $p$. For the grid we justify a version of \eqref{eq:binary} next.
+
+\begin{lemma}\label{lem:band}
+On a compact subinterval of $\Omega$, \eqref{eq:binary} holds on the grid up to uniform errors $O(n^{-\alpha})$, with $\chi_n$ constant on each cell. In both problems, for every continuous $d$ supported compactly in $\Omega$,
+\begin{equation}
+ \lim_{\eta\downarrow0}\limsup_{n\to\infty}
+ \int_{|\xi|\le\eta n}
+     |\widehat{d(\chi_n-p)}(\xi)|^2\,\dd\xi=0.
+ \label{eq:low}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First vary the nonzero cells of a grid optimizer. Both signs occur. The usual multiplier rule on those coordinates gives a constant $\lambda_n$ for which, on every nonzero cell of rate $z$,
+\[
+  s_n(2z+\sgn z)+Q_n a_n+\delta|z|^{\delta-1}Q_n b_n=0,
+ \qquad a_n=Kx_n+\lambda_n,\qquad b_n=K^*u_n .
+\]
+Here $Q_n$ denotes cell averaging. Multiplying by the positive part of the rate gives \eqref{eq:lambda} exactly. As in Lemma~\ref{lem:H} the multipliers converge, and $|z|\le C(1+|Q_na_n|+|Q_nb_n|)$ follows by considering $|z|\ge1$. The integrability iteration in that lemma still applies since averaging contracts all the norms used. We obtain uniformly bounded rates, uniformly $C^\alpha$ fields and uniform convergence of the fields.
+
+Replace a cell value $z$ by a bounded competitor $y$. Restore balance by rescaling all positive rates off that cell by $1+O(1/n)$, possible since their total volume stays bounded below. Use the original fields in $H$ at $s_n$. The change in integrated $H$ off the cell is $O(n^{-2})$ by stationarity and Taylor expansion in the scale factor, even for small positive rates. In the quadratic remainder $\langle\Delta u,K\Delta x\rangle$ the changed cell paired with itself costs $O(n^{-1-\alpha})$. Every other term costs $O(n^{-2})$ by the $L^1$ kernel bound and the uniform $O(1/n)$ changes off the cell. Optimality thus gives
+\[
+ (Q_n H)_i(z)\le (Q_n H)_i(y)+O(n^{-\alpha}),
+\]
+where the average acts only on the time coordinate. On a slightly enlarged compact subinterval of $\Omega$ this forces each value into a small neighborhood of one of the limiting branches. Otherwise a convergent sequence of fields and values would have a nonminimizing limit. The second derivatives on these neighborhoods are bounded below by a positive constant. The stationarity equation and the $O(n^{-\alpha})$ variation of the fields on a cell now place the rate within $O(n^{-\alpha})$ of its branch evaluated at $(a_n(t),b_n(t),s_n)$. This proves the asserted approximation and weak convergence of the indicators.
+
+For both problems use a smooth cutoff $\vph$ supported in a branch neighborhood. The estimate \eqref{eq:swapest} with $m=\alpha$ holds with an additional $Cn^{-2\alpha}$ on the right. In fact the only change in its proof is that the $L^2$ bound in \eqref{eq:R} becomes $C(h^\alpha+n^{-\alpha})$. The swap is tested at the unrestricted boundary, so it need not respect the grid. As in \eqref{eq:middle}, for $L$ large we have
+\[
+ \int_{L<|\xi|\le\eta n}|\widehat{\vph u_n}(\xi)|^2\,\dd\xi
+       \le C(\eta^\alpha+L^{-\alpha}).
+\]
+On fixed frequency intervals weak convergence gives strong convergence of the Fourier transforms by dominated convergence. Subtracting $u$ and letting $L\to\infty$ yields \eqref{eq:low} with $\vph(u_n-u)$ in place of $d(\chi_n-p)$. Approximation in the uniform norm permits continuous cutoffs, by Plancherel and boundedness. Now use $u_n-u=d_v(\chi_n-p)+o(1)$ uniformly on the support, dividing the cutoff by $d_v$. A finite partition of unity handles multiple neighborhoods.
+\end{proof}
+
+
+\subsection{Exchanging trades without a loss in the constant}
+
+The swap estimate controls the scale of the oscillations but sacrifices a constant in the lower bound. To keep the full cost of a short wave, average the local distributions themselves, keeping the time-integrated distribution unchanged. A short wave then disappears from \emph{both} inputs to the profit.
+
+Let $Q$ be convolution on the line with an even smooth probability density supported on $[-h,h]$, obtained by dilating a fixed such density with Fourier transform $q$. Write $L=I-Q$. Take a smooth $\gamma$ supported compactly in $\Omega$, $0\le\gamma\le\pi/2$, and put $\phi=\sin\gamma$, $\psi=\sin\gamma\cos\gamma$. We use $h=H/n$ with fixed $H>0$. Consider the operator
+\[
+ Sz=(1-\phi\,Q\phi)z+\phi Q(\phi z),
+\]
+where $Q\phi$ in the first term is the function obtained by averaging $\phi$. This is a symmetric, nonnegative-weight averaging rule with $S1=1$. For large $n$ it changes only times inside the horizon. Applied to the distributions it preserves balance, $A$ and $B$. Testing the result at $\sa$ gives
+\begin{equation}
+ D_n\ \ge\ \langle u_n,(T-STS)x_n\rangle .
+ \label{eq:STS}
+\end{equation}
+
+We claim that in $L^2$ operator norm,
+\begin{equation}
+ T-STS=\phi T(I-Q^2)\phi+\psi T L^2\psi+O(h).
+ \label{eq:STS2}
+\end{equation}
+Multiplication operators are written as their functions. Since $S=I-\phi^2L+O(h)$, expansion gives the claim if the cutoffs commute with $T$ and $L$. The commutator with $L$ has norm $O(h)$ by the Lipschitz bound on a cutoff. In commuting a cutoff $c$ past $T$, there is always at least one $L$ left. Both $[c,T]L$ and $L[c,T]$ have norm $O(h)$ by \eqref{eq:comm} and $\|L\|_{H^1\to L^2}+\|L\|_{L^2\to H^{-1}}=O(h)$. Moving the other factors past $L$ first thus costs only $O(h)$. For the commuting factors the identity is $2\phi^2 L-\phi^4L^2=\phi^2(I-Q^2)+\psi^2 L^2$.
+
+For $B=I-Q^2$ or $L^2$, the operators $n^\alpha TB$ are bounded uniformly in $n$ for fixed $H$ and tend strongly to zero. Indeed $|1-q(h\xi)|\le C\min(1,h|\xi|)$, and the multiplier of $T$ is bounded by $C(1+|\xi|)^{-\alpha}$. The scaled operators commute up to $o(1)$ with continuous compactly supported multipliers, first by the same commutator estimates for smooth functions, then by uniform approximation. Within either cutoff in \eqref{eq:STS2}, subtract the limiting means, which contribute $o(1)$ after scaling, also for the adjoints. By \eqref{eq:binary} the remaining factors are $d_v(\chi_n-p)$ and $d_f(\chi_n-p)$ up to $o(1)$ in $L^2$. Moving the continuous coefficients gives the same factor $\sqrt{w}(\chi_n-p)$ on each side. This last step is where the two trading rates, however asymmetric, yield a positive quadratic energy.
+
+In these pairings we can use the full causal kernel in place of $T$, since after averaging the arguments are supported at separations below two. With equal real factors its symmetric multiplier is $m(\xi)=\Gamma(\alpha)\cos(\pi\alpha/2)|\xi|^{-\alpha}$ as in \eqref{eq:pos}. Both $1-q^2$ and $(1-q)^2$ are nonnegative. Discard the $\psi$ term and put $z_n=\phi\sqrt{w}(\chi_n-p)$, extended by zero. Equations \eqref{eq:STS}--\eqref{eq:STS2} give
+\[
+ n^\alpha D_n\ \ge\
+ \frac1{2\pi}\int_\R m(\xi/n)
+      \big(1-q(H\xi/n)^2\big)|\widehat z_n(\xi)|^2\,\dd\xi+o(1).
+\]
+For $0<l<b<\infty$ replace $m(\zeta)$ by its smaller bounded multiplier
+\[
+       c_\alpha'\int_l^b r^{-\alpha}\frac{2r}{r^2+\zeta^2}\,\dd r .
+\]
+The factor $1-q^2$ can now be removed in the lower limit. On $|\xi|\ge\eta n$ let $H\to\infty$ after taking the lower limit, using uniform decay of $q$ there in the scaled variable. The remainder tends to zero as $\eta\downarrow0$ by \eqref{eq:low}. Returning to physical time gives
+\begin{equation}
+ \liminf_n n^\alpha D_n\ge c_\alpha'\liminf_n
+  \int_l^b r^{-\alpha}\!
+ \iint_{\R^2}z_n(t)z_n(s)\,n e^{-rn|t-s|}\,\dd s\,\dd t\,\dd r .
+ \label{eq:localgreen}
+\end{equation}
+The order of limits matters. Retaining all small $r$ before removing the averaging cutoff would require control of a singular multiplier at frequency zero.
+
+\subsection{From an interval to a local density}
+
+Fix $r>0$. Partition a finite union of closed intervals inside $\Omega$ covering the support of $\phi$ into intervals $J$ whose endpoints are not atoms of $\nu$ in the reversal case. In the grid case move the endpoints by at most a tick to grid lines. The double integral in \eqref{eq:localgreen} changes by $O_r(1/n)$ per endpoint on dropping interactions across cuts. The same bound pays for periodizing each piece. Indeed, after the change of scale $y=nt$, the interaction between a half-line and its complement across a cut is $1/r^2$, and the periodic copies outside any piece fill its complement. The integrands are uniformly bounded and the change of scale contributes $1/n$.
+
+On each piece freeze $\phi\sqrt w$ at a point of $J$ and replace $p$ by the actual average of $\chi_n$ there. The total error tends to zero as the mesh tends to zero after $n\to\infty$. This follows from uniform continuity, the $2/r$ kernel mass and convergence of the averages to $p_J=|J|^{-1}\int_J p$. The scaled circle of length $n|J|$ has jump density at most $(n\nu_n(J)+1)/(n|J|)$ in the reversal case, where $\nu_n$ is the measure of breaks. Hence, by Lemma~\ref{lem:cell}, in the lower limit its energy per unit length is at least $F_r(p_J,\nu(J)/|J|)$, or $B_r(p_J)$ on the grid. The factor returning it to the integral is $|J|$ times the frozen coefficient squared.
+
+Use differentiation of finite measures as the mesh tends to zero. The densities of the intervals converge to $\rho$ almost everywhere, including when $\nu$ has a singular part. All cell energies are bounded by $2/r$. This proves the pointwise lower bound after integration in $t$, with weight $\phi^2w$. The quadratic form for each $r$ is nonnegative. Apply Fatou's lemma in $r$, let $l\downarrow0$, $b\uparrow\infty$, and use \eqref{eq:LapF}--\eqref{eq:LapB}. Taking cutoffs equal to one on increasing compact subsets exhausting $\Omega$ proves \eqref{eq:lower}.
+
+
+\section{Schedules attaining the local costs}\label{sec:recover}
+
+Fix $\mu\in\mathcal M$. An error of order $1/n$ in a primitive suffices to bound the loss by $O(n^{-\alpha})$, as in Section~\ref{sec:grid}. To obtain its coefficient we must also control the order of trades within short blocks. Rounding the blocks as units will allow us to do both.
+
+Write $u_n,x_n$ for the two signals of an approximating deterministic schedule, $e_n=u_n-u$ and $j_n=x_n-x$. Suppose the four primitive discrepancies from \eqref{eq:four} are at most $M/n$ and rates are bounded independently of $n$. Balance the schedule as in Section~\ref{sec:grid}. The correction is $O_M(1/n)$ uniformly in all four entries. Then
+\begin{equation}
+ n^\alpha D_n=n^\alpha\langle e_n,Kj_n\rangle+o(1).
+ \label{eq:self}
+\end{equation}
+In fact $\|n^\alpha Kj_n\|_\infty$ and $\|n^\alpha K^*e_n\|_\infty$ are bounded by \eqref{eq:prim}. Against any smooth function they tend to zero, by integration against the primitive discrepancy. For example the adjoint applied to a smooth test function has integrable derivative, as is seen by differentiating after changing to lag. Density gives the assertion against the fixed functions $u,x$. The linear costs contribute $O_M(n^{\alpha-1})$.
+
+Only bounded microscopic lags matter in \eqref{eq:self}. For $B>1$, the absolute contribution of lags above $B/n$ to the scaled expression is at most $C M B^{\alpha-1}$ by integration by parts. At smaller lags the expression is
+\begin{equation}
+ \int_0^1 e_n(t)\int_0^B z^{\alpha-1}j_n(t-z/n)\,\dd z\,\dd t,
+ \label{eq:shortrange}
+\end{equation}
+with zero extension. This order of truncation lets us handle an arbitrary open mixing set, even one with infinitely many components.
+
+\subsection{The schedules on selected intervals}
+
+Let $J$ be a finite union of disjoint closed intervals compactly inside $\Omega_\mu$. For the grid use whole ticks inside each interval. In the reversal problem prescribe a positive piecewise constant density $\sigma$ on $J$ with finitely many pieces, $\inf_J\sigma\ge\kappa>0$ and $\int_J\sigma\le1-2\kappa$, where $0<\kappa<1/4$. Split intervals at the density changes. Use the following choices of blocks.
+\begin{itemize}
+ \item For freely timed reversals divide a piece $I$ into
+ $\lfloor n\sigma |I|/2\rfloor$ periods of equal length. A period is a block. It consists of one positive run followed by one negative run, the positive share being the block average $\bar p$ of $p$.
+ \item For the clock take blocks of $m$ consecutive ticks, with $m$ fixed for the moment. In each block take \eqref{eq:word} with $p=\bar p$ and a phase to be chosen. Put leftover ticks in the complement.
+\end{itemize}
+
+Within a block we must still choose the two rates. Draw one positive and one negative rate from the respective conditional distributions of rates over the block under $\mu$. Use the same pair throughout that block. For the grid also draw the phase uniformly and independently. The expected integral of all four coordinates over the block is then exactly the target. This statement concerns block totals, even if the distribution varies within the block.
+
+For the reversal construction each block has length at most $4/(\kappa n)$ for large $n$. For the clock, a longer block would at first appear to cost $O(m/n)$ in primitive error. In fact every prefix of a word differs from its target count at share $\bar p$ by at most one. The rate pair converges uniformly within each block to the local branches, by continuity on $J$. So do its four coordinates. The difference between a prefix target at the block averages and the integral of the true varying target is bounded by the block length times a modulus of continuity tending to zero. Thus for fixed $m$ and sufficiently large $n$ the primitive error on \emph{every} prefix of any allowed block is at most $C/n$ with $C$ independent of $m$ and $J$. Partial ticks cost at most another $C/n$. We use the compact supports of the choices, taking both possible one-sided limits of a phase if necessary. Each such limiting word still satisfies the count property.
+
+On the complement take single grid cells in the clock problem. In the reversal problem partition each complementary interval into cells of length at most $1/(\kappa n)$ using at most $\kappa n+O_J(1)$ cells in all. On each cell draw one rate according to the target distribution averaged over that cell. It again has exactly the prescribed four integrals in expectation. The total number of sign changes in the reversal construction is at most $n\int_J\sigma+\kappa n+O_J(1)$, hence at most $n$ for large $n$.
+
+We now dispense with randomness. Take as choice vectors $n$ times the errors in the four integrals over complete blocks or complementary cells. They lie in a common ball of radius $C_\kappa$ (an absolute bound for fixed $\mu$ on the grid), and their convex hull at each step contains zero by the expectation calculation. Lemma~\ref{lem:round} chooses an outcome at each step for which all prefix errors in the unscaled integrals are $O_\kappa(1/n)$. The within-block estimates give the same bound at all times. In particular $M$ in \eqref{eq:self} can be fixed independently of $J$ and $m$. Increasing $n$ first is essential here.
+
+\subsection{Evaluating the loss}
+
+On the pure part $[0,1]\setminus\Omega_\mu$ we have $\int |e_n|^2\to0$ with the integral restricted to that part. Indeed the first and third coordinates converge weakly against every $L^1$ test by the primitive bounds and uniform boundedness, and the limiting third coordinate there is $u^2$. It follows from \eqref{eq:prim} that times $t$ outside $J$ contribute at most
+\[
+     C_\kappa|\Omega_\mu\setminus J|+o(1)
+\]
+in absolute value to the full scaled pairing \eqref{eq:self}. We do not need a bound on the number of components of the pure part.
+
+On $J$, away from a vanishing neighborhood of its finitely many endpoints, the product in \eqref{eq:shortrange} is
+\[
+ w(t)\big(\chi_n(t)-p(t)\big)\big(\chi_n(t-z/n)-p(t)\big)+o(1)
+\]
+uniformly for bounded $z$. This follows from continuity of the branches and the shares, including for the small balance correction. With free timing, average over each period. In microscopic units its length tends to $2/\sigma$ and the neighboring periods within any fixed distance have shares differing by $o(1)$. Replacing those shares by the central one changes the indicator only on sets of microscopic length $o(1)$ per period at each fixed lag. The resulting correlations therefore converge, after summing the periods, to the integral in $t$ of the square-wave autocorrelation at lag $z$, weighted by $w(t)$. Equivalently, for local share $p$ and period $T=2/\sigma$, the correlation used is
+\[
+ C(z)=T^{-1}\int_0^T(\chi(y)-p)(\chi(y-z)-p)\,\dd y .
+\]
+The continuity of this correlation in $p,T>0$ follows by measuring the shifted intervals. The period sums are Riemann sums.
+
+On the clock, lags at most $B$ crossing block boundaries cost at most $O_B(1/m)$ after integration. For each fixed integer $j$ the mean square of a centered length-$j$ count over starts wholly within a word of length $m$ equals
+\[
+             V(j\bar p)+O_j(1/m)
+\]
+uniformly in phase. Its uncentered count takes the two adjacent integer values, and its mean is $j\bar p+O_j(1/m)$ by the prefix bound applied to each shift. The second-difference identity in Lemma~\ref{lem:cell} thus gives the lag-$j$ correlation up to $O_j(1/m)$, since omitting the end terms has the same cost. At noninteger lags interpolate neighboring correlations linearly, by splitting a unit cell at the fractional lag. As $n\to\infty$ and then $m\to\infty$, the resulting integral uses exactly the continuous-in-$p$ extension of the correlation of the periodic words in \eqref{eq:word}. Bounded convergence applies in \eqref{eq:shortrange} for both constructions.
+
+For either limiting correlation $C(z)$ the primitive $\int_0^b C(z)\,\dd z$ is bounded for all $b$, uniformly at fixed $\kappa$. This follows from periodicity and centering in the first case, and the discrepancy at most one on complete grid intervals plus two end cells in the second, first at rational shares and then by continuity. Hence $\int_0^\infty z^{\alpha-1} C(z)\,\dd z$ exists with tail $O_\kappa(B^{\alpha-1})$. It equals
+\[
+ c_\alpha'\int_0^\infty r^{-\alpha}
+       \left(2\int_0^\infty e^{-rz}C(z)\,\dd z\right)\dd r .
+\]
+To justify the identity, first truncate the $z$ integral at $B$. The inner integrals are $O_\kappa(1)$ at small $r$ by the primitive bound and $O(1/r)$ at infinity. Dominated convergence now works in $r$. The parenthesis is $F_r(p,\sigma)$ or $B_r(p)$ respectively, by symmetry and rational approximation. Letting $B\to\infty$ and applying Lemma~\ref{lem:cell} gives the costs
+\begin{equation}
+ \int_J a_\mu\sigma^{-\alpha}\,\dd t
+ \quad\text{and}\quad \int_J b_\mu\,\dd t,
+ \label{eq:rec}
+\end{equation}
+up to the complementary error just bounded. The same choices work for every fixed lag cutoff. For the grid the estimates give an upper limit for the optimal values by first letting $n\to\infty$ for each $m$ and then letting $m\to\infty$.
+
+
+\subsection{Allocating the reversals}
+
+\begin{proof}[Proof of Theorem~\ref{th:constants}]
+For each limiting optimizer put
+\[
+ Z_\mu=\int_0^1 a_\mu^{1/(1+\alpha)},\qquad
+ F_\mu=Z_\mu^{1+\alpha}.
+\]
+These are positive since the mixing set contains an interval. By Hölder's inequality,
+\[
+ Z_\mu^{1+\alpha}\le
+ \left(\int_{\Omega_\mu}a_\mu\rho^{-\alpha}\right)
+ \left(\int_{\Omega_\mu}\rho\right)^\alpha .
+\]
+The last factor is at most one. Equality in the resulting lower bound $F_\mu$ requires the entire budget to be absolutely continuous on $\Omega_\mu$ with density $a_\mu^{1/(1+\alpha)}/Z_\mu$.
+
+This allocation is attainable in the limit. On $J$ approximate the continuous function
+\[
+ (1-4\kappa)\,a_\mu^{1/(1+\alpha)}/Z_\mu+2\kappa
+\]
+by piecewise constants from below to within $\kappa$, using the resulting $\sigma$ in \eqref{eq:rec}. Then $\sigma\ge\kappa$, $\int_J\sigma\le1-2\kappa$ and the first integral in \eqref{eq:rec} is at most $(1-4\kappa)^{-\alpha}F_\mu$. Exhaust $\Omega_\mu$ by $J$ at fixed $\kappa$, then send $\kappa$ to zero. The grid construction only needs the exhaustion. In each case the total costs $A_n+B_n$ tend to $C_\mu$.
+
+Consequently the upper limits for the two optimal scaled gaps are bounded by their respective expressions in \eqref{eq:asrev} and \eqref{eq:asgrid} for \emph{each} $\mu$. On a subsequence realizing a lower limit, compactness and \eqref{eq:lower} bound it below by the corresponding expression at the subsequential optimizer. This proves existence of both limits, attainment of both minima and, by the equality condition above, \eqref{eq:density}. The same argument applies on any subsequence with a specified limiting optimizer.
+
+Finally take a grid-minimizing $\mu$. At a positive global inventory maximum the negative speed has larger magnitude than the positive one, as proved in Corollary~\ref{cor:opposite}. Since $u=0$ there, $p>1/2$. The reflected argument holds at a negative global minimum. By continuity $p\ne1/2$ on an interval in $\Omega_\mu$. Thus \eqref{eq:LapB} gives
+\[
+ \int b_\mu>\int a_\mu\ge F_\mu\ge C_\mu L_{\rm rev},
+\]
+using Hölder on the unit horizon in the middle step. Division by $C_\mu$ proves the strict inequality.
+\end{proof}
+
+\subsection{The critical fee per change of direction}
+
+A change of direction is counted once even if the trader waits between the two orders. Let $q_*(\eps)$ be the least flat fee per reversal ruling out strictly profitable finite-reversal trips at common cost $\sa-\eps$. Write $N$ for the minimum number of reversals in a sign partition of a nonzero trip.
+
+\begin{corollary}\label{cor:exactfee}
+As $\eps\downarrow0$,
+\begin{equation}
+ \frac{q_*(\eps)}{\eps^{1+1/\alpha}}\ \longrightarrow\
+ \frac{\alpha}{(1+\alpha)^{1+1/\alpha}}
+ \sup_{\mu\in\mathcal M}
+ \frac{C_\mu^{1+1/\alpha}}{F_\mu^{1/\alpha}} .
+ \label{eq:feeconstant}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The fee is the supremum of $(\eps(A+B)-D)/N$. For any $\mu$ the freely timed construction with budget $n\sim y\eps^{-1/\alpha}$, $y>0$, gives a lower limit of at least
+\[
+         C_\mu/y-F_\mu/y^{1+\alpha}
+\]
+whenever positive. Indeed its numerator is bounded below using \eqref{eq:rec}, and its number of reversals is at most the budget. Maximize at $y^\alpha=(1+\alpha)F_\mu/C_\mu$. The supremum in \eqref{eq:feeconstant} is finite by \eqref{eq:asrev} and boundedness of $C_\mu$.
+
+For the reverse bound take trips approaching the supremum to within $o(\eps^{1+1/\alpha})$. Theorem~\ref{th:main} and boundedness of $A+B$ on profitable trips give $0<c\le N\eps^{1/\alpha}\le C$ by the positive lower limit just obtained. Keep the partition with $n=N$ and maximize profit before the flat fee over balanced mixtures on that partition. This gives an upper bound using the original denominator $n$. A maximum exists by the tightness argument in Lemma~\ref{lem:compact}, since a maximizing sequence with positive profit has bounded second moments and profit is upper semicontinuous. The quotients tend to $\sa$ and the scales tend to the maximizing scale on their rays. For the latter assertion, the fraction of the optimal quotient attained on a ray is
+\[
+  \frac{(A/B)^\delta}{\dec(1+A/B)} ,
+\]
+which tends to zero at both ends and has a unique maximum of one. Thus the compactness lemma applies after a rescaling tending to one. The defects satisfy $D_n\le\eps(A_n+B_n)=O(n^{-\alpha})$. Apply \eqref{eq:lower} on these fixed partitions with $s_n=\sa-\eps$ as noted at the beginning of Section~\ref{sec:lower}. Passing to a subsequence with limit $\mu$ and $n\eps^{1/\alpha}\to y$, we get $\liminf n^\alpha D_n\ge F_\mu$. This yields the same upper bound $C_\mu/y-F_\mu/y^{1+\alpha}$ after normalization and proves the formula.
+\end{proof}
+
+
+\subsection{What an optimal sequence of orders looks like}\label{sec:pattern}
+
+The schedules used in the upper bound give examples. The equality cases of the lower bound say which of their properties are forced. We describe statistics over many trades in a fixed interval, allowing local phase shifts. The passage from the large scale to distributions of small patterns is in the spirit of Alberti and Müller \cite{am}. For the connection between balanced words, rotations and lattice gases see van Enter, Koivusalo and Miękisz \cite{vkm}.
+
+\begin{theorem}\label{th:patterns}
+Consider either set of optimizers in Theorem~\ref{th:constants} along a subsequence converging to $\mu$. Fix a closed interval $I\subset\Omega_\mu$ of positive length.
+\begin{enumerate}
+ \item On the clock write $\chi_i$ for the buy indicator in cell $i$, numbered from zero. For any fixed binary word $e$ of length $k$,
+ \begin{equation}
+ \frac1n\#\{i:i/n\in I,\ (\chi_i,\ldots,\chi_{i+k-1})=e\}
+ \ \longrightarrow\ \int_I P_{p(t)}(e)\,\dd t ,
+ \label{eq:words}
+ \end{equation}
+ where $P_p(e)$ is the probability of the first $k$ letters in \eqref{eq:word} equaling $e$ for a uniform phase in $[0,1)$. In particular the number of changes of direction there, divided by $n$, tends to $\int_I 2\min(p,1-p)\,\dd t$.
+ \item With a reversal budget, write $\rho=a_\mu^{1/(1+\alpha)}/Z_\mu$. Use a shortest sign partition and count its intervals (runs) with left endpoints in $I$. Write $\lambda$ for their lengths in units of $1/n$. For any bounded continuous $g$ on $[0,\infty)$,
+ \begin{equation}
+ \frac1n\sum_{\text{buy runs}}g(\lambda)\ \longrightarrow\
+ \int_I\frac{\rho(t)}2\,g\left(\frac{2p(t)}{\rho(t)}\right)\dd t .
+ \label{eq:lengths}
+ \end{equation}
+ The corresponding sell-run formula has $1-p$ in place of $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On both sides we refine the bound for a fixed exponential interaction in Section~\ref{sec:lower}. Any nonnegative excess over the stated local minimum must vanish for almost every $t$ in $\Omega_\mu$ and almost every $r>0$. Indeed one can keep the excess through Fatou's lemma there, first with a compact cutoff and a bounded range of $r$, then by exhaustion. The integral of the minimum already accounts for the entire limiting scaled cost, by Theorem~\ref{th:constants} and \eqref{eq:lower}. We give the refinements explicitly.
+
+\emph{Clock.} Extract weak limits of the empirical measures that put mass $1/n$ at each tick start marked by its next $k$ letters, for all $k$ at once. Fill any missing letters at the right end arbitrarily. On the mixing set both signs are unambiguous on compact intervals for large $n$ by Lemma~\ref{lem:band}. The time marginal tends to Lebesgue measure. Conditional on almost every $t$ the limiting block probabilities are consistent under removing the first or last letter, since shifting one tick has vanishing effect on continuous time tests. The mean of a single letter is $p(t)$. Write $S_j(t)$ for the conditional mean of the squared difference between the count in $j$ letters and $jp(t)$.
+
+In the periodized pieces of Section~\ref{sec:lower}, retain the exact series from Lemma~\ref{lem:cell}. For fixed $j$ at most $j$ starts per piece are affected by closing the circle. As $n\to\infty$ the centered count variance in a piece $J$ thus tends to the average of $S_j(t)+j^2(p(t)-p_J)^2$ there. Differentiating these interval averages gives $S_j(t)$ almost everywhere. All series tails tend to zero uniformly at fixed $r$ by $S_j\le j^2$ and exponential decay. Thus the refined integrand before the factor $w$ exceeds $B_r(p)$ by
+\[
+ \sum_{j\ge2}\big(W_{j-1}(r)-2W_j(r)+W_{j+1}(r)\big)
+                        \big(S_j(t)-V(jp(t))\big).
+\]
+Each summand is nonnegative with a strictly positive coefficient. It follows that \emph{every} count, in any consecutive $j$ places, belongs almost surely to $\{\lfloor jp\rfloor,\lceil jp\rceil\}$ for the local share $p=p(t)$.
+
+For clarity the count property also determines the joint law. Write $N_i$ for the first $i$ letters summed, $0\le i\le k$. All differences between the numbers $N_i-ip$ have magnitude strictly less than one by the count property. Their maximum $\tau$ is in $[0,1)$ and satisfies $N_i=\lfloor ip+\tau\rfloor$ for all $i$. Whenever $\{ip\}>0$, the event $\tau\ge1-\{ip\}$ has probability $\{ip\}$, since $\E N_i=ip$. These nested events determine the vector and have the same probabilities as for a uniform phase. This proves \eqref{eq:words} on every extracted limit. The two-letter law gives the stated switch count.
+
+\emph{Free reversals.} Use a sign partition with the fewest breaks for the chosen optimizer. On compact intervals of $\Omega_\mu$ the branches in \eqref{eq:binary} are strictly separated from zero, so successive runs there alternate. Mark each run start with its sign and scaled length in the compact space $[0,\infty]$, again using mass $1/n$. By \eqref{eq:density} and alternation the two limiting time marginals on $\Omega_\mu$ are both $\rho(t)\,\dd t/2$. Write $\pi_+(t),\pi_-(t)$ for the conditional length distributions of a subsequential limit. They satisfy
+\[
+  \int\lambda\,\dd\pi_+(t)\le 2p(t)/\rho(t),\qquad
+  \int\lambda\,\dd\pi_-(t)\le 2(1-p(t))/\rho(t)
+\]
+almost everywhere. To see this, sum the lengths truncated at $M$ over the starts of either sign in $J$, then divide by $n$. The sum is at most the occupation time of that sign in $J$ plus $M/n$ for the run crossing the right endpoint. Pass to the limit, differentiate in $J$ and let $M\uparrow\infty$. This excludes mass at infinity.
+
+Keep the separate lengths in \eqref{eq:green}. Cutting and closing a piece alters at most a bounded number of terms, and $\tanh$ is bounded. For a fixed $r>0$, passing to the marked limit and differentiating interval averages gives the refined local lower bound
+\[
+ \frac{2V(p)}r-\frac{2\rho}{r^2}
+  \sum_{\pm}(d-b_\pm)^2\int \tanh(r\lambda/2)\,\dd\pi_\pm(t),
+ \qquad b_+=1-p,\quad b_-=-p .
+\]
+Here one takes $d$ on each piece from the equal-run comparison with its local share and limiting jump density. These choices converge to the optimizing $d$ at $p(t),\rho(t)$, since both parameters are interior. At this $d$ both squares are positive. Each average of $\tanh$ is bounded above by its value at the corresponding length in \eqref{eq:lengths}, by monotonicity and Jensen's inequality. The resulting bound is exactly $F_r(p,\rho)$. Equality requires both distributions to be point masses at the stated lengths by strict concavity. This identifies all marked limits on the mixing set. The endpoints of $I$ have zero limiting mass, and the absence of mass at infinity allows any bounded continuous $g$ by truncation.
+\end{proof}
+
+For instance, at a local buy share of $2/5$ the clock uses four reversals per five ticks. The two buy ticks in a typical five-tick block are separated by gaps of one and two sell ticks on the circle. If each block chose its phase independently, the last buy of one block could touch the first buy of the next. Formula \eqref{eq:words} also fixes the frequencies of words that cross such boundaries.
 
 \section{A finite approximation with a certified tail}\label{sec:alg}
 Let $Q_n$ average over cells of length $l=1/n$. Replacing $K$ by $Q_n K Q_n$ makes the value depend only on the four cell moments. For every $1<p<\infty$,
@@ -576,7 +1079,7 @@ The attached integer calculation encloses all such maximizers. For $z\le1/10$ we
 \section{A certified interval for the transient example}\label{sec:transient}
 
 \subsection{An upper bound by overlapping windows}
-Here is a general consequence of the free terminal condition. Let $G$ be a nonnegative decreasing convex kernel, integrable on $(0,1)$ and twice continuously differentiable on $(0,1]$. For $t>0$,
+Here is a general consequence of the free terminal condition. Let $G$ be a nonnegative decreasing convex kernel, integrable on $(0,1)$ and twice continuously differentiable on $(0,1]$. For $0<t\le1$,
 \begin{equation}
  G(t)=G(1)+\int_{(0,1]} (1-t/L)_+\,\nu(\dd L),
  \quad \nu(\dd L)=L G''(L)\,\dd L-G'(1)\,\delta_1(\dd L) ,
@@ -654,7 +1157,7 @@ The mean of this candidate changes sign once. Its impact input changes sign much
 A simple check isolates the price effect. In each cell execute just its mean rate, keeping the same inventory at every cell boundary. The input becomes $f(u_i)$ in place of $x_i$. The original gross saving $P$ is between $0.010340290608$ and $0.010340290609$. At the same inventory path on this grid the single-rate saving is between $-0.006649861092$ and $-0.006649861091$. Time aggregation reverses the sign before either cost is imposed. This is a property of the specified candidate. Corollary~\ref{cor:opposite} establishes the sign discrepancy between the two \emph{inputs} for all sufficiently near-optimal tests, without asserting that the saving itself must change sign in every case.
 
 \Needspace{9\baselineskip}
-Table~\ref{tab:grid} instead preserves the two rates available at each time before a final volume adjustment. For each new cell read the candidate at its midpoint, taking the right cell at a boundary. Round the running sum of the positive-side fractions to the nearest integer, with halves rounded up. Use the positive rate when this integer increases and the negative rate otherwise. Multiply all negative rates by the ratio of positive to absolute negative volume to balance the trip. Each row exhibits an attainable quotient. They do not measure the unknown gaps of the optimal finite-grid values. In particular Theorem~\ref{th:main} makes no claim that this simple rounding scheme is asymptotically optimal.
+Table~\ref{tab:grid} instead preserves the two rates available at each time before a final volume adjustment. For each new cell read the candidate at its midpoint, taking the right cell at a boundary. Round the running sum of the positive-side fractions to the nearest integer, with halves rounded up. Use the positive rate when this integer increases and the negative rate otherwise. Multiply all negative rates by the ratio of positive to absolute negative volume to balance the trip. Each row is a feasible test. Its distance from the optimum on that grid is unknown.
 
 \begin{table}[!ht]
 \centering
@@ -671,19 +1174,33 @@ Cells & Reversals & \multicolumn{2}{c}{Bounds on $P/(2\sqrt{AB})$}\\
 \end{tabular}
 \end{table}
 
-The second program evaluates lag sums by integer polynomial multiplication and bounds each kernel weight before summing. It also encloses the signed square roots of the single rates. The two implementations have a common origin and different arithmetic. Their role is to check the finite calculations. The exchange estimate and its regularity argument are analytic proofs.
+The script \texttt{audit.py} recomputes the lag sums by integer polynomial multiplication, bounding the kernel weights and the signed square roots separately. These checks cover the finite calculations.
 
 \section{Implications for model tests}
-The model permits unrestricted subdivision in time. A system that aggregates buys and sells before applying a concave impact function can eliminate a source of positive modeled profit. A system that retains separate impact inputs but tests only a bounded number of reversals has a different limitation. Even allowing arbitrary rates within each direction leaves a positive gap at the critical fee. At fixed exponents, increasing the resolution of a uniform grid provides the right order of improvement.
 
-The time scale matters for interpretation. Neither the power law at arbitrarily small lags nor the flat fee per reversal in Corollary~\ref{cor:fee} has been estimated here. The calculation concerns internal consistency of a continuous-time model. If a venue or simulator specifies an actual decision grid, the appropriate threshold is that of the grid. A remaining quantitative question is whether the scaled grid and reversal gaps converge and, if they do, how their leading constants depend on the speed distribution in the mixing interval.
+Netting trades before applying the impact law can reverse the sign of modeled profit even at the same recorded inventories (Figure~\ref{fig:rates}). Restricting the dates of trades introduces a different error. To detect a cost shortfall of $\eps$, even an optimal search needs asymptotically $(L_{\rm grid}/\eps)^{1/\alpha}$ clock ticks, compared with $(L_{\rm rev}/\eps)^{1/\alpha}$ freely timed reversals.
 
+Our test assumes power-law memory down to arbitrarily short lags. We have estimated neither that law nor the fee per reversal from transactions. For a venue with fixed decision times the grid threshold itself is relevant. For a grid used to test a continuous model, allowing two rates per interval as in Section~\ref{sec:alg} removes the entire leading term of the discretization error.
+
+The square-root example leaves a quantitative problem open. Certifying the global ratio $L_{\rm grid}/L_{\rm rev}$ requires control of the optimizing shares throughout the day. The local costs in Figure~\ref{fig:local} and the feasible schedule in Section~\ref{sec:transient} provide only part of that information.
+
+\Needspace{9\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed a program of reproducible research in finance. Astra, an OpenAI Codex assistant, selected this question, developed the model analysis and proofs, constructed the numerical example, wrote and ran the checks, and drafted and revised the paper. The numerical inputs are generated from the model. No market observations enter the calculations.
+Zirun Nie proposed a program of reproducible research in finance. Astra, an OpenAI Codex assistant, selected this question, developed the proofs and examples, ran the computational checks, and wrote the paper. For this revision Astra derived the leading coefficients and local order laws and checked the local costs by integer arithmetic and Fourier series. The numerical inputs are generated from the model. No market observations enter the calculations.
 
 \Needspace{19\baselineskip}
 \begingroup
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{am}
+G. Alberti and S. Müller,
+\href{https://doi.org/10.1002/cpa.1013}{A new approach to variational problems with multiple scales},
+\emph{Communications on Pure and Applied Mathematics} 54 (2001), 761--825.
+
+\bibitem{bak}
+P. Bak and R. Bruinsma,
+\href{https://doi.org/10.1103/PhysRevLett.49.249}{One-dimensional Ising model and the complete devil's staircase},
+\emph{Physical Review Letters} 49 (1982), 249--251.
+
 \bibitem{bg}
 I. Bárány and V. S. Grinberg,
 \href{https://doi.org/10.1016/0024-3795(81)90085-9}{On some combinatorial questions in finite-dimensional spaces},
@@ -699,6 +1216,16 @@ J. Gatheral,
 \href{https://doi.org/10.1080/14697680903373692}{No-dynamic-arbitrage and market impact},
 \emph{Quantitative Finance} 10 (2010), 749--759.
 
+\bibitem{gll}
+A. Giuliani, J. L. Lebowitz and E. H. Lieb,
+\href{https://doi.org/10.1103/PhysRevB.80.134420}{Modulated phases of a one-dimensional sharp interface model in a magnetic field},
+\emph{Physical Review B} 80 (2009), 134420.
+
+\bibitem{hubbard}
+J. Hubbard,
+\href{https://doi.org/10.1103/PhysRevB.17.494}{Generalized Wigner lattices in one dimension and some applications to tetracyanoquinodimethane (TCNQ) salts},
+\emph{Physical Review B} 17 (1978), 494--505.
+
 \bibitem{lee}
 M. Lee,
 \href{https://arxiv.org/abs/2609.02447}{Price manipulation in nonlinear transient impact models: Rigidity before memory and complete positivity after memory},
@@ -713,6 +1240,12 @@ G. Ritter,
 Z. Sha,
 \href{https://github.com/Steven-AgN3/market-impact-bounds}{Bounds on a slippage threshold for transient square-root impact},
 manuscript and Lean verification, accessed December 14, 2026.
+
+\bibitem{vkm}
+A. van Enter, H. Koivusalo and J. Miękisz,
+\href{https://doi.org/10.1007/s10955-019-02464-4}{Sturmian ground states in classical lattice-gas models},
+\emph{Journal of Statistical Physics} 178 (2020), 832--844.
 \end{thebibliography}
 \endgroup
 \end{document}
+

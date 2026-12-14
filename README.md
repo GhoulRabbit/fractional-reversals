@@ -1,35 +1,37 @@
 # Order reversals at the boundary of price manipulation
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 14 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 2.0
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/fractional-reversals/) · [TeX source](paper.tex)
 
-## How many buy-sell reversals are needed near the critical slippage threshold for transient impact?
+## How much does a fixed execution grid miss near the critical slippage threshold?
 
-For signed power impact of order δ between zero and one and decay t^(α−1) with 0 < α < 1, the loss from limiting the number of reversals to n is of order n^(−α). The same order holds for n equal execution cells. No nonzero deterministic square-integrable round trip breaks even at the threshold. A limiting mixture has to use opposite rates over an interval.
+For signed power impact with exponent 0 < δ < 1, memory t^(α−1) with 0 < α < 1 and common cost on turnover and integrated squared speed, the critical slippage threshold falls by L_rev n^(−α) + o(n^(−α)) under a budget of n reversals. A grid of n equal ticks incurs the same power law with L_grid strictly greater than L_rev. Each coefficient is the minimum of an explicit functional over the unrestricted optimizing mixtures.
 
-In Gordon Ritter’s square-root case with decay t^(−1/4), the common slippage coefficient is between 0.02426354 and 0.06893707. The free-terminal permanent problem has an exact one-dimensional solution. The transient problem has a convergent algebraic approximation with an explicit tail bound. Its exact numerical value is still open.
+Version 2 answers the question left open in the first version. Theorem 6.1 gives both coefficients and the allocation of reversals. Corollary 8.1 gives the leading flat fee per reversal. Theorem 8.2 determines local run lengths with flexible timing and the limiting frequency of every finite buy-sell pattern on a clock. At a buy share of one third, with α = 3/4, the local cost ratio is (3/2)^(3/4). The ratio for a whole day also depends on the time shares chosen by optimizing mixtures.
 
-## 瞬时冲击呈平方根、冲击随时间幂律衰减时，多少滑点能排除往返交易获利？需要多少次买卖换向才能检出模型漏洞？
+For square-root impact with decay t^(−1/4), the common slippage coefficient lies between 0.02426354 and 0.06893707 in Ritter’s normalization. The free-terminal permanent problem has a one-dimensional solution. A finite algebraic approximation with an explicit error bound specifies the transient threshold. Its exact numerical value remains open.
 
-论文证明自由选择时间和速度时，限制换向次数会漏掉一段仍可获利的成本区间，并求出这段区间随次数缩小的精确阶。文中还给出自由终端持仓时永久冲击模型的精确解，并把 Ritter 的基准例临界系数夹在 0.02426354 与 0.06893707 之间。数据来自模型构造，附可复现的整数核验、图表和搜索程序。
+## 瞬时冲击非线性、冲击随时间衰减时，多少滑点能排除往返交易获利？固定交易时钟会漏掉多少机会？
+
+在同一模型里，限制买卖换向次数与限制下单时点，会让临界滑点以相同的幂次下降。新版求出两种误差的首项，证明固定时钟的首项系数严格更大，并给出自由换向时的最优时间分配和固定时钟下任意一串买卖的局部出现频率。平方根冲击基准例的临界系数介于 0.02426354 与 0.06893707 之间。数值来自模型构造。
 
 ## Relation to earlier work
 
-Ritter formulates the threshold and solves the balanced permanent square-root problem. Sha verifies earlier bounds in Lean. Lee constructs zero-cost-model violations and studies block counts near a linear impact law. Here the exponent is fixed and costs approach the safety boundary. The upper bound uses Ritter's published permanent result. The new free-terminal calculation alone gives an upper bound of 0.076827.
+Ritter gives the scale reduction and the balanced permanent square-root bound. Sha verifies earlier bounds in Lean. Lee studies block counts as the impact law approaches linearity. We hold the law fixed and let the cost approach its critical value. Local periodicity has precedents in the work of Giuliani, Lebowitz and Lieb and in Hubbard’s generalized Wigner lattices. The new comparison uses an averaging argument for a nonlinear, causal cost and a matching construction that preserves volume.
 
-[Ritter, Theorem 3 and Remark 2](https://doi.org/10.3390/investment1010002) · [Sha's prior bounds](https://github.com/Steven-AgN3/market-impact-bounds) · [Lee, Section 9](https://arxiv.org/abs/2609.02447) · [Replication guide](REPLICATION.md) · [Model inputs](cells.csv) · [Second calculation](audit.py)
+[First version (14 December 2026)](https://github.com/GhoulRabbit/fractional-reversals/tree/2a47da603972ea65822bfb60f80435ffffe0ae7d) · [Ritter’s threshold](https://doi.org/10.3390/investment1010002) · [Sha’s bounds](https://github.com/Steven-AgN3/market-impact-bounds) · [Lee, Section 9](https://arxiv.org/abs/2609.02447) · [Replication guide](REPLICATION.md) · [Model inputs](cells.csv) · [Lag calculation](audit.py) · [Integer local costs](localcost.py) · [Fourier cross-check](waves.py)
 
 ## Verification and scope
 
-Run python -I audit.py rebuilt to regenerate the arithmetic table and the plot, and compare the output with audit.txt. Numerical checks cover the finite certificates. The analytic proofs in this preprint have not been formally verified.
+Run python -I audit.py rebuilt, python -I localcost.py rebuilt and python -I waves.py rebuilt to regenerate both tables and figures. The four checks matched their recorded results in a clean directory. The optional search reproduced the 4,096-row CSV byte for byte. These computations check the numerical examples. The asymptotic results are analytic and have no accompanying Lean proof.
 
 Run `python verify.py` with Python 3.10 or later, standard library and assertions enabled. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie proposed a program of reproducible finance research. Astra, an OpenAI Codex assistant, selected the question, developed the proofs and example, wrote and ran the checks and drafted and revised the manuscript.
+Zirun Nie proposed a program of reproducible finance research. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs and examples, wrote and ran the checks, and wrote and revised the manuscript.
 
-PDF SHA-256 `4fac17de0e248f5a09809f0307e31f9bb887e8cdcf942a972e8cb0ce478fba1f`.
+PDF SHA-256 `c22b2a153bd77694ec43155db7b91a039de71599652ad8861af8ae85bc4139b6`.
 
 ## Citation
 
-Zirun Nie. Order reversals at the boundary of price manipulation. Preprint, version 1.0, 14 December 2026. https://ghoulrabbit.github.io/fractional-reversals/
+Zirun Nie. Order reversals at the boundary of price manipulation. Preprint, version 2.0, 15 December 2026. https://ghoulrabbit.github.io/fractional-reversals/
