@@ -1,0 +1,8 @@
+net sells with positive mean input: 842
+mixed cells: 1551
+profit with local mixtures: [0.010340290608, 0.010340290609]
+quotient with local mixtures: [0.024263548050024, 0.024263548050025]
+profit with one rate and identical inventory: [-0.006649861092, -0.006649861091]
+grid, reversals, quotient: 256 29 [0.022776584181, 0.022776584182]
+grid, reversals, quotient: 4096 469 [0.024078193925, 0.024078193926]
+grid, reversals, quotient: 65536 7493 [0.024240371964, 0.024240371965]

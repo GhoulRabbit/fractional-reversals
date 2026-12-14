@@ -1,0 +1,10 @@
+z at maximum: [0.211487978240821, 0.211487978240822]
+open permanent coefficient: [0.048452410683197, 0.048452410683198]
+interval boxes visited and retained: 957 8
+upper bound, inserting Ritter Proposition 3: [0.068937060633125, 0.068937060633126]
+upper bound, using the open result twice: [0.076826602031323, 0.076826602031324]
+adjustment: cell (one based), numerator, denominator 4007 303540246551930938 1046165090195520000000000
+16 cells, certified quotient [0.023174315590485, 0.023174315590486]
+256 cells, certified quotient [0.024254100172283, 0.024254100172284]
+4096 cells, certified quotient [0.024263548050024, 0.024263548050025]
+All integer tests passed.

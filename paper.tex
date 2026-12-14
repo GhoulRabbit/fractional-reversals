@@ -1,0 +1,718 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,booktabs,array,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\IP}[2]{\langle #1,#2\rangle}
+\newcommand{\diff}{\Delta_h}
+\newcommand{\sa}{s_*}
+\newcommand{\sop}{s_{\rm o}}
+\newcommand{\scl}{s_{\rm c}}
+\newcommand{\sn}{s^{\rm rev}_n}
+\newcommand{\gn}{s^{\rm grid}_n}
+\newcommand{\rn}{s^{\rm mix}_n}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dec}{d_\delta}
+\newcommand{\tp}{{t_*}}
+\newcommand{\na}{\tfrac{\alpha}{2}}
+\newcommand{\vph}{\varphi}
+\newcommand{\tnote}[1]{\par\smallskip\begingroup\parindent=0pt\rightskip=0pt\leftskip=0pt\parfillskip=0pt plus 1fil\fontsize{10.8bp}{14.5bp}\selectfont #1\par\endgroup}
+\setlength{\abovedisplayskip}{6bp}
+\setlength{\belowdisplayskip}{6bp}
+\hypersetup{pdftitle={Order reversals at the boundary of price manipulation},pdfauthor={Zirun Nie}}
+
+\input{grid.tex}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Order reversals at the boundary\\[2pt] of price manipulation\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+14 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+How often must a trader change direction to detect a pricing inconsistency?
+Consider signed power impact of order $0<\delta<1$, decay $t^{\alpha-1}$ with $0<\alpha<1$, and a common cost on turnover and squared trading speed. At the critical cost, every nonzero square-integrable round trip loses money. A limiting optimizer mixes buys and sells on an interval around each nonzero global inventory extremum. Restricting the number of reversals to $n$ lowers the critical cost by order $n^{-\alpha}$, even with unrestricted timing and speed within each phase. Equal time steps achieve the same order. The proof bounds oscillation by the improvement available from swapping small fractions of orders. We also solve the permanent-impact problem with free terminal inventory. Applying its sharp constant on overlapping windows and certifying a lower bound with two rates per cell gives $0.02426354<s_*<0.06893707$ for Ritter's square-root example with decay $t^{-1/4}$. We give a convergent algebraic description of $s_*$ with an explicit error bound.
+
+\section{What a finite trading test can miss}\label{sec:first}
+A trader can buy slowly and sell quickly. With concave instantaneous impact, the small purchases move the price more per share than the large sale does. The price may also fall back while the trader is buying. How much does decay protect the model against profitable trading if the trader can change direction many times?
+
+Take a period in which a trader buys at speed one for two thirds of the time and sells at speed two for the rest. The mean trading rate is zero. Under square-root impact the mean input to the price process is $(2-\sqrt{2})/3$. Dividing the period into shorter copies of itself leaves both means unchanged and reduces the inventory fluctuations. A subsequent sale can still feel the price increase. This observation explains why fast reversals can matter. It leaves a separate question. Would some well-chosen trip with just a few reversals do as well as any faster one, once we charge for turnover and high speeds?
+
+We show that every finite limit on reversals misses a band of profitable trips. The width of the band has a sharp power law. The difference is visible in the inventory data in Section~\ref{sec:transient}. In a test with 4,096 intervals, the trader is a net seller over part of the day while the mean input to the price is positive. Trading just the net volumes, interval by interval, turns a gross saving of $0.01034$ into a loss of $0.00665$. We prove that a discrepancy of signs is unavoidable close enough to the boundary.
+
+\subsection{The cost and its threshold}
+Time runs from 0 to 1. Prices and rates are normalized as in the power-law example of Ritter \cite[Section 3.4]{ritter}. A deterministic round trip is a real $v\in L^2(0,1)$ with $\int_0^1 v=0$. Write
+\begin{align}
+ f(v)&=\sgn(v)|v|^\delta,\quad
+ Kx(t)=\int_0^t (t-r)^{\alpha-1}x(r)\,\dd r,\qquad 0<\alpha,\delta<1,
+ \label{eq:kernel}\\
+ A&=\int_0^1 v^2,\qquad B=\int_0^1 |v|,\qquad
+ P=-\int_0^1 v\,Kf(v).\nonumber
+\end{align}
+Here $f(0)=0$. A purchase pays the displacement left by earlier trades. Thus $P$ is the saving relative to the unaffected price, before trading costs. There is no terminal liquidation term. We call a trip profitable if its modeled cost $J_s=s(A+B)-P$ is strictly negative. This is the price manipulation test for a deterministic model. We make no inference about realized profits or trader intent from this test.
+
+The boundary for the common coefficient $s$ is
+\begin{equation}
+ \sa=\sup_{v\ne0,\,\int v=0}\frac{P}{A+B}
+ =\dec\sup_{v\ne0,\,\int v=0}\frac{P}{A^\delta B^{1-\delta}},
+ \qquad \dec=\delta^\delta(1-\delta)^{1-\delta}.
+ \label{eq:threshold}
+\end{equation}
+Indeed $P(cv)=c^{1+\delta}P(v)$ for $c>0$. On every ray with $P>0$, the optimal scale has $A/B=\delta/(1-\delta)$. By the same calculation the boundary for separate coefficients $\eta A+\varsigma B$, both positive, is $\eta^\delta\varsigma^{1-\delta}=\sa$. A horizon of length $T$ multiplies the boundary by $T^\alpha$ when the units in \eqref{eq:kernel} stay fixed. In Ritter's notation $\sa=\dec\,\Xi_{1-\delta}$ for unit impact parameters.
+
+A trip has at most $n$ reversals if there is a partition into at most $n+1$ intervals on each of which the rate has a fixed weak sign almost everywhere. Waiting costs no reversal. The magnitudes may vary arbitrarily on any one interval. Write $\sn$ for the boundary under this restriction and $\gn$ for the boundary on $n$ equal cells with one constant rate per cell. Boundaries are floored at zero whenever no profitable trip exists at zero cost.
+
+\begin{theorem}\label{th:main}
+For every pair of exponents in \eqref{eq:kernel}, $0<\sa<\infty$. The same boundary holds for continuous trips and for finite step functions. At $s=\sa$, all nonzero deterministic round trips in $L^2$ have strictly positive cost. For all sufficiently large $n$,
+\begin{equation}
+ c n^{-\alpha}\ \le\ \sa-\sn\ \le\ \sa-\gn\
+ \le\ C n^{-\alpha} ,
+ \label{eq:gap}
+\end{equation}
+where $0<c\le C<\infty$ depend only on the exponents.
+\end{theorem}
+
+In particular, if the fee is $\eps$ below its critical value, the minimum number of reversals in a profitable trip is of order $\eps^{-1/\alpha}$. Under $t^{-1/4}$ decay this is $\eps^{-4/3}$. The exponent depends on the singularity of the memory, even when the instantaneous response changes. The constants need not stay bounded as an exponent approaches an endpoint.
+
+\begin{corollary}\label{cor:fee}
+Suppose each reversal costs a further flat amount $q$ in the same normalized units. At common cost $\sa-\eps$, the least $q$ that rules out every profitable finite-reversal trip has order $\eps^{1+1/\alpha}$ as $\eps\downarrow0$.
+\end{corollary}
+\begin{proof}
+The inequality $P\le \sa A^\delta B^{1-\delta}/\dec$ and $B\le\sqrt A$ bound $A+B$ uniformly on trips profitable at $s\ge\sa/2$. The saving after the common cost is at most $\eps(A+B)$. Divide by the lower bound on reversals from Theorem~\ref{th:main}. Conversely the grid trips constructed in Section~\ref{sec:grid} have $A+B$ bounded below and achieve a quotient above $\sa-\eps/2$ with at most $C'\eps^{-1/\alpha}$ cells. Dividing their savings by the number of reversals gives the other inequality.
+\end{proof}
+
+\subsection{A numerical benchmark and a way to compute the boundary}
+For a complementary approximation, allow the trader on each of $n$ equal cells to choose two rates of opposite weak signs and their time fractions. Average $v$ and $f(v)$ \emph{separately} before evaluating the bilinear profit, and average the two costs at the original rates. Let $\rn$ be the resulting threshold, with zero total mean volume. Section~\ref{sec:alg} explains how to interpret the fractions as limits of ordinary trips.
+
+\begin{theorem}\label{th:bounds}
+For any $n\ge1$,
+\begin{equation}
+ 0\le\sa-\rn\le
+  \frac{8\dec}{\alpha(1+\alpha)}n^{-\alpha}.
+ \label{eq:finite}
+\end{equation}
+In fact $\sa-\rn=o(n^{-\alpha})$ for fixed exponents. Along dyadic refinements the lower endpoints increase weakly to $\sa$. For rational exponents they are real algebraic numbers specified by a finite polynomial optimization. For $(\alpha,\delta)=(3/4,1/2)$ we obtain
+\begin{equation}
+ 0.02426354<\sa<0.06893707.
+ \label{eq:numerical}
+\end{equation}
+\end{theorem}
+
+The upper endpoint in \eqref{eq:numerical} comes from a different argument. Under a permanent kernel, we find the exact critical cost when terminal inventory is free. This permits us to apply a sharp inequality on short pieces of a long trip. Each piece has a nonzero net trade in general. We then integrate the inequalities with the weights that reconstruct the original kernel. The lower endpoint uses one rational choice of rates and probabilities. No global numerical optimization is assumed. Inequality \eqref{eq:finite} gives a terminating approximation procedure in principle. A useful closed form or a tight numerical enclosure of the transient constant remains open.
+
+\subsection{Relation to previous work}
+Gatheral \cite{gatheral} studied the restrictions imposed by the absence of dynamic arbitrage. Curato, Gatheral and Lillo \cite{cgl} found rapid changes of direction in numerical solutions of a fixed-volume execution problem. Lee \cite[Theorem 3.2 and Section 9]{lee} uses repeated zero-volume trades to establish rigidity without slippage. His Proposition 9.8 bounds the number of blocks sufficient for manipulation as the impact law approaches linearity. Here the impact law stays fixed, the fee approaches a strictly positive threshold, and we bound from below the number of sign changes for \emph{every} profitable trip.
+
+Ritter \cite[Theorem 3, Proposition 3 and Remark 2]{ritter} gave the scale reduction, derived the sharp permanent round-trip constant for square-root impact and reported $0.02100625<\sa<0.3567$ for the transient example. Sha \cite{sha} gives a Lean verification of the lower test at $0.02115426$ and an upper bound $37871/139968$. His comparison also gives $\sa<0.174$ using Ritter's permanent result. Our upper bound uses that same published result for the full interval and a new free-endpoint estimate on every shorter window. Using the free-endpoint estimate alone gives $\sa<0.076827$.
+
+The main difficulty with a lower bound on reversals is that two opposite trades can be separated by an arbitrarily short time. Counting time cells would miss this freedom. We first show that every optimizer in a space of local mixtures has a genuine two-rate interval. The crucial step is continuity of the mean speed there. We then compare a nearly optimal trip with the one obtained by exchanging small fractions of trades at two nearby times. The resulting estimate measures the cost of an oscillation at its own time scale. It applies even when some phases are arbitrarily short.
+
+
+\section{Local mixtures and compactness}\label{sec:relax}
+At time $t$ let $\mu_t$ be a probability distribution on rates, measurable in $t$. All moments without a time subscript integrate over the probability measure $\dd t\,\mu_t(\dd v)$ on $[0,1]\times\R$. Put
+\begin{equation}
+ u(t)=\E_t v,\quad x(t)=\E_t f(v),\quad
+ A=\E v^2<\infty,\quad B=\E |v|,\quad P=-\IP{u}{Kx}.
+ \label{eq:moments}
+\end{equation}
+The brackets denote integration of the product over time. We require $\int u=0$. An ordinary rate has a point mass at each time. A mixture describes the limiting shares of time spent at different rates. It is not an instruction to execute simultaneous trades. In particular $B$ counts both sides of a mixture even if $u$ vanishes.
+
+For a reversal constraint use the same sign partition as before, with the requirement imposed on the support of $\mu_t$. This is stronger than imposing it on $u$. The distinction will matter for the lower bound.
+
+\begin{lemma}\label{lem:compact}
+In the unrestricted class the threshold is finite and positive and does not change on passing to mixtures. The same equality of thresholds holds for each reversal constraint. Whenever the threshold is positive, a nonzero optimizing mixture exists. For any maximizing sequence scaled to $A/B=\delta/(1-\delta)$, a subsequence converges weakly as measures, with convergence of $A,B,P$, to such an optimizer. This compactness also holds as the number of allowed reversals tends to infinity and the values tend to $\sa$.
+\end{lemma}
+\begin{proof}
+For $1<p<\infty$, $K$ is compact on $L^p$. Extend the causal kernel by zero outside $(0,1)$, approximate in $L^1$ by smooth kernels, and apply Young's convolution inequality. Each smooth kernel gives a compact operator on the finite interval, and $\norm K_{p\to p}\le 1/\alpha$.
+
+The estimates we need are
+\begin{equation}
+ \norm{u}_{p'}\norm{x}_{p}\le A^\delta B^{1-\delta},
+ \qquad p=\begin{cases}2,&\delta\ge1/2,\\1/\delta,&\delta<1/2,\end{cases}
+ \quad 1/p+1/p'=1 .
+ \label{eq:holder}
+\end{equation}
+For the first case use $\norm{u}_2\le\sqrt A$ and interpolate the moment of order $2\delta$ between one and two. For the second case use $\norm{x}_{1/\delta}\le B^\delta$ and $\norm{u}_{1/(1-\delta)}\le A^\delta B^{1-2\delta}$. These bounds hold on the full probability space before taking conditional means. They give finiteness and apply also with absolute values inside the conditional expectations.
+
+To see positivity, place the zero-mean mixture from the introduction on $[1/4,3/4]$. Its input $x=(2-2^\delta)/3$ is positive. Use speeds $e$ on $[0,1/4)$ and $-e$ on $(3/4,1]$. Only the final sale reads the central input, giving a strictly positive term linear in $e$. All contributions involving just the two end pieces are $O(e^{1+\delta})$. Small positive $e$ works. This is the zero-volume construction underlying the no-cost test in \cite{lee}.
+
+We detail the passage to deterministic trips. First truncate by replacing rates larger in magnitude than $M$ by zero. Restore balance by multiplying the positive rates by the ratio of negative to positive volume in absolute value. For a nonzero balanced mixture the factor tends to one. All four integrals in \eqref{eq:moments} converge by moment convergence and boundedness of $K$ on $L^2$. For bounded rates, partition time into intervals of mesh tending to zero, respecting any imposed sign breaks. On each cell the four means of
+\begin{equation}
+       (v,\ f(v),\ v^2,\ |v|)
+       \label{eq:four}
+\end{equation}
+are a convex combination of at most five such vectors, by compactness and Carathéodory's theorem. Allocate the corresponding fractions of cell length to the selected rates. This preserves balance and both costs exactly. The first two coordinates converge weakly in $L^2$ to $u,x$ by testing against continuous functions and then using density. Compactness gives convergence of $\IP{u}{Kx}$. In the unrestricted problem continuous trips give the same threshold, by $L^2$ approximation followed by subtraction of the mean and the Hölder continuity of $f$. For a fixed sign partition one can instead taper the steps at their endpoints and rescale positive volume. This also proves $\sn\uparrow\sa$.
+
+For attainment first scale to $A=1$ and maximize the second quotient in \eqref{eq:threshold}. A positive limiting quotient prevents $B\to0$. Indeed, for $\delta\ge1/2$, $u$ would converge weakly to zero in $L^2$ while $x/B^{1-\delta}$ was bounded in $L^2$. For $\delta<1/2$ use $u/B^{1-2\delta}$ and $x/B^\delta$ in $L^{p'}$ and $L^p$. The first has $L^1$ norm at most $B^{2\delta}$ and is bounded in $L^{p'}$, so again it converges weakly to zero. Compactness of $K$ contradicts a positive limit in either case.
+
+The second moment bound gives tightness. Disintegrate a weak limit over its time marginal, which remains Lebesgue measure. Moments of order strictly below two are uniformly integrable. Thus $B$ converges and $u,x$ converge weakly in $L^2$, giving convergence of $P$. A fixed number of sign intervals survives the limit by taking convergent endpoints and discarding intervals of zero length. The limiting $A$ is at most one. Strict loss would strictly improve the second quotient since $B,P$ have positive limits, contrary to maximality. When the numbers of intervals grow, apply the same argument in the unrestricted class. Finally undo the normalization to use the maximizing scale. The scale factors converge to positive finite limits.
+\end{proof}
+
+\subsection{The price of balancing volume}
+For a nonzero optimal mixture at its own positive threshold $s$, define two fields
+\begin{equation}
+ a=Kx+\lambda,\qquad b=K^*u,\qquad
+ K^*u(t)=\int_t^1(r-t)^{\alpha-1}u(r)\,\dd r .
+ \label{eq:ab}
+\end{equation}
+The constant $\lambda$ prices the zero-volume constraint. The field $b$ measures the effect of an additional unit of impact input on subsequent trades.
+
+\begin{lemma}\label{lem:H}
+A value of $\lambda$ exists for which the support at almost every $t$ minimizes
+\begin{equation}
+ H_t(v)=s(v^2+|v|)+a(t)v+b(t)f(v)
+ \label{eq:H}
+\end{equation}
+over the real line or, for a fixed optimal sign partition, its permitted half-line. Along the convergent sequences of Lemma~\ref{lem:compact} with thresholds tending to $\sa$, the optimal rates are bounded uniformly in essential support. The multipliers converge to the unrestricted multiplier. Both fields are uniformly $C^\alpha$ and converge uniformly.
+\end{lemma}
+\begin{proof}
+Freeze the partition if present. The derivative of $J_s$ along a convex combination with another admissible mixture is the change in the integrated expression \eqref{eq:H} with $\lambda=0$. For a balanced competitor the derivative is nonnegative. Minimize this linearized objective at each prescribed net volume. The resulting value is convex, finite on $\R$ and bounded below, since the two signs have available sets of positive measure, $s>0$, and $Kx,K^*u\in L^2$. A supporting line at zero, with slope $-\lambda$, gives unconstrained minimization of the integral of $H_t$. Testing on measurable sets with a countable dense set of rates in each allowed domain gives the asserted pointwise property.
+
+Multiply the positive rates alone by a factor near one in the unconstrained linear problem. At one the derivative vanishes, so
+\begin{equation}
+ \lambda B/2=
+ -\E\big[\one_{\{v>0\}}\{s(2v^2+v)+(Kx)v+\delta(K^*u)f(v)\}\big].
+ \label{eq:lambda}
+\end{equation}
+It follows both that the multiplier is unique and that the multipliers converge. Indeed, the positive-part first and impact moments converge weakly in $L^2$. The fields without the multiplier converge strongly in $L^2$ by compactness. Convergence of the second moments along with weak convergence of measures gives uniform integrability of $v^2$. The right side therefore converges, and the denominator stays away from zero.
+
+Comparison to $v=0$ in \eqref{eq:H} yields for every supported rate
+\[
+ |v|\le C\big(1+|a|+|b|^{1/(2-\delta)}\big)
+\]
+with a common $C$ when $s$ is bounded away from zero. Starting with $u,x$ in $L^2$, the right side first gains integrability and then becomes bounded. To see the gain explicitly, when $1/p\ge\alpha$ use the convolution estimate from $L^p$ to $L^q$, $1/q=1/p-\alpha/2$, since the kernel belongs to $L^{1/(1-\alpha/2)}$. Conditional expectation bounds $u,x$ in the new space. Once $1/p<\alpha$, Hölder's inequality gives $L^\infty$. The same estimates apply to the adjoint. Finally, the $L^1$ distance between translates by $h$ of the cut-off kernel is at most $2|h|^\alpha/\alpha$ for $|h|\le 1$, by monotonicity on $(0,1)$. This proves the Hölder bound and upgrades convergence of the fields to uniform convergence.
+\end{proof}
+
+\subsection{Where two rates compete}\label{sec:two}
+When $b=0$, \eqref{eq:H} is strictly convex. For $b\ne0$ the branch on the side opposite in sign to $b$ is strictly convex away from the origin and has a strictly negative minimum. On the side of the same sign the second derivative in the magnitude $r>0$ is
+\[
+ 2s-|b|\delta(1-\delta)r^{\delta-2}.
+\]
+It increases from $-\infty$ to $2s$. Hence the only possible interior minimum is a single point with strictly positive second derivative. If the derivative vanishes at the inflection point, it does not change sign there. In particular the global minimizers consist of one rate or two nonzero rates of opposite signs.
+
+Consider an unrestricted optimum and a time at which the two minima tie. In a neighborhood $I$ of that time both minima persist and are strictly negative. Let their rates be $v_-<0<v_+$. They are smooth functions of $(a,b,s)$ by the implicit function theorem. In this neighborhood an optimizer satisfies
+\begin{equation}
+ x=k u+d,\qquad
+ k=\frac{f(v_+)-f(v_-)}{v_+-v_-}>0,\qquad d=f(v_-)-kv_- .
+ \label{eq:chord}
+\end{equation}
+The identity holds also if only one rate is used. On a smaller interval the two branches stay separated from zero, $k$ is bounded below and $k,d$ are $C^\alpha$. All these statements hold uniformly for nearby fields and thresholds, including those of the optimizers with a reversal constraint. In the latter case only the permitted branch can be used at any given time in $I$.
+
+
+\section{The cost of exchanging two times}\label{sec:local}
+The two minima in \eqref{eq:chord} by themselves say little about a limiting trading pattern. A trader could use one rate on an arbitrary measurable subset and the other on its complement. The mean speed could then jump even though the two candidate rates depend continuously on time. In this section we rule out such jumps. The same estimate will later give the lower bound on the number of reversals.
+
+Extend $u,x$ by zero and use $\diff w(t)=w(t+h)-w(t)$. Let $\vph$ be a smooth real cutoff supported strictly inside $I\subset(0,1)$, with $0\le\vph\le1$. Put
+\[
+    g=\vph\diff u,\qquad j=\vph\diff x,\qquad
+    D=\IP{u}{Kx}+\sa(A+B).
+\]
+Thus $D$ is the cost at the \emph{unrestricted} boundary, even if the mixture was optimized under a sign constraint. Write $\|w\|_r$ in this section for the inhomogeneous Sobolev norm on $\R$,
+\[
+ \|w\|_r^2=\frac{1}{2\pi}
+ \int_\R (1+\xi^2)^r|\widehat w(\xi)|^2\,\dd\xi,\qquad
+ \widehat w(\xi)=\int_\R e^{-it\xi}w(t)\,\dd t .
+\]
+
+\begin{proposition}[Local exchange estimate]\label{prop:swap}
+Suppose that a bounded balanced mixture obeys \eqref{eq:chord} on $I$, with $k$ bounded below by a positive number and $k,d$ smooth functions of \eqref{eq:ab} on a compact range of parameters. If $u,x$ are locally in $H^\beta(I)$, $\beta\ge0$, set $m=\min(1,\alpha+\beta)$. For all sufficiently small $h>0$,
+\begin{equation}
+ \|g\|_{-\na}^2+\|j\|_{-\na}^2\le C_\vph\big(D+h^{2m}\big).
+ \label{eq:swapest}
+\end{equation}
+For $\beta=0$ the constants can be taken uniformly under the bounds in Lemma~\ref{lem:H} and Section~\ref{sec:two}.
+\end{proposition}
+
+\subsection{Two properties of the power kernel}
+We give details of the localization, since the order of the error in \eqref{eq:swapest} determines the exponent in Theorem~\ref{th:main}. In calculations on the line use $T$ with convolution kernel $t_+^{\alpha-1}\chi(t)$, where $t_+^{\alpha-1}$ vanishes for $t\le0$ and $\chi$ is smooth, compactly supported and equal to one on $[-2,2]$. It agrees with $K$ on the supports used for the cost. For any real $r$ and smooth compactly supported $\psi$,
+\begin{equation}
+ T:H^r\longrightarrow H^{r+\alpha},\qquad
+ [\psi,T]:H^r\longrightarrow H^{r+\alpha+1}.
+ \label{eq:comm}
+\end{equation}
+The same bounds hold for $T^*$. In fact the multiplier $M$ of $T$ satisfies $|M^{(l)}(\xi)|\le C_l(1+|\xi|)^{-\alpha-l}$ for $l=0,1$. For $|\xi|\ge1$ split the integral for the derivative smoothly at $|\xi|^{-1}$, estimate the near part absolutely, and integrate by parts $l+2$ times on the remainder. The resulting bound there is
+\[
+ C|\xi|^{-l-2}\left(1+\int_{|\xi|^{-1}}^1 t^{\alpha-3}\,\dd t\right)
+ \le C'|\xi|^{-\alpha-l}.
+\]
+In Fourier variables the commutator has kernel proportional to $\widehat\psi(\xi-\eta)(M(\eta)-M(\xi))$. When $|\xi-\eta|\le(1+|\eta|)/2$ use the derivative bound. Else both frequencies are bounded by $C(1+|\xi-\eta|)$ and the rapid decay of $\widehat\psi$ absorbs the polynomial weights. In either region the kernel after weighting the norms is dominated by an integrable function of the difference. This proves \eqref{eq:comm}.
+
+For real $w$ supported on $[0,1]$ the symmetric part has the exact expression
+\begin{equation}
+ \IP{w}{Tw}
+ =\frac{\Gamma(\alpha)\cos(\pi\alpha/2)}{2\pi}
+   \int_\R|\xi|^{-\alpha}|\widehat w(\xi)|^2\,\dd\xi
+ \ \ge\ c_\alpha\|w\|_{-\na}^2 .
+ \label{eq:pos}
+\end{equation}
+Use the kernel $t_+^{\alpha-1}\exp(-\rho t)$, whose multiplier is $\Gamma(\alpha)(\rho+i\xi)^{-\alpha}$, and let $\rho\downarrow0$. The time integral is over bounded separations and the Fourier integrand is dominated by an integrable function since $w\in L^1\cap L^2$ and $\alpha<1$.
+
+We need the following variable-coefficient form of \eqref{eq:pos}. Put $\ell=(1+\alpha)/2$. Whenever $k$ is uniformly $C^\alpha$ and bounded below by a positive constant on the support in question,
+\begin{equation}
+ \IP{w}{T(kw)}\ge c\|w\|_{-\na}^2-C\|w\|_{-\ell}^2 .
+ \label{eq:garding}
+\end{equation}
+Extend $k$ positively off the interval by constant extension at the ends. For $0<r<\gamma<1$, multiplication by a bounded $C^\gamma$ function is bounded on $H^{\pm r}$ with norm controlled by its Hölder norm. For positive $r$ this follows by writing the squared $H^r$ seminorm as a constant times $\int\|\Delta_y w\|_0^2 |y|^{-1-2r}\,\dd y$, by Plancherel. Expand the product difference, bounding the coefficient difference by $C\min(1,|y|^\gamma)$. Duality gives the negative index.
+
+Choose $\alpha/2<\gamma<\alpha$ and mollify $k$ at a fixed small scale to $k_0$. Its $C^\gamma$ distance from $k$ can be made arbitrarily small uniformly, with $k_0$ still positive. By \eqref{eq:comm} the cost of replacement is at most $C\|k-k_0\|_{C^\gamma}\|w\|_{-\na}^2$. Commute one factor $\sqrt{k_0}$ past $T$ and apply \eqref{eq:pos} to $\sqrt{k_0}w$. Its $H^{-\na}$ norm controls that of $w$ uniformly by the bound for the reciprocal multiplier. The commutator costs at most $C\|w\|_{-\ell}^2$ by \eqref{eq:comm}, since $2\ell=1+\alpha$. Smooth factors in this pairing may be cut off outside a neighborhood of the support. Choosing the scale small enough proves \eqref{eq:garding}. The lower-order constant may depend on this fixed scale.
+
+\subsection{Swapping fractions of trades}
+For each pair $(t,t+h)$ exchange the fraction $\theta\vph(t)^2$ of the two distributions, simultaneously over all $t$, where $0<\theta<1/2$. In formulas the new distribution at $t$ is
+\[
+ (1-\theta\vph(t)^2-\theta\vph(t-h)^2)\mu_t
+ +\theta\vph(t)^2\mu_{t+h}+\theta\vph(t-h)^2\mu_{t-h}.
+\]
+Choose $h$ small so all active pairs lie inside $I$. This competitor preserves the full time-integrated distribution of rates. It can violate a restriction on reversals, which is why we compare costs at $\sa$. Put $W_h z(t)=z(t)-z(t-h)$. The changes in $u,x$ are $\theta W_h(\vph g)$ and $\theta W_h(\vph j)$. Expanding the cost, which is nonnegative by Lemma~\ref{lem:compact}, gives
+\begin{align}
+ L_h&:=\int\vph^2\big((\diff u)(\diff a)+(\diff x)(\diff b)\big)\notag\\
+ &\le D/\theta+\theta\,\IP{W_h(\vph g)}{T W_h(\vph j)}
+ \le D/\theta+C\theta\|g\|_{-\na}\|j\|_{-\na}.
+ \label{eq:pair}
+\end{align}
+Indeed the first variation is $-\theta L_h$ after changing variables in the second part of $W_h$. The multiplier $\lambda$ cancels. The last estimate follows from \eqref{eq:comm} and boundedness of translations on Sobolev spaces.
+
+\begin{proof}[Proof of Proposition~\ref{prop:swap}]
+A cutoff of $u$ or $x$ supported in $I$ has differences of size $O(h^m)$ in $H^{-\ell}$, since $\beta+\ell\ge m$ and $|e^{ih\xi}-1|\le 2|h\xi|^m$. This applies as well to $g,j$, since differentiating the cutoff by translation introduces at most $O(h)$ in $L^2$. Moreover $a,b$ are locally in $H^{\alpha+\beta}$ by \eqref{eq:comm}. The input outside a larger cutoff acts through a kernel smooth at the points under consideration. Thus their local differences are $O(h^m)$ in $L^2$. It follows from \eqref{eq:chord} that
+\begin{equation}
+  j=k(t+h)g+R_h,\qquad
+  R_h=\vph\big(u\,\diff k+\diff d\big),\qquad \|R_h\|_0\le C h^m .
+  \label{eq:R}
+\end{equation}
+Only boundedness of $u$ and bounded first derivatives of the coefficient functions are used here.
+
+On the other hand,
+\begin{equation}
+ L_h=2\IP{g}{Tj}+O(h^{2m}).
+ \label{eq:local}
+\end{equation}
+In the first term of $L_h$ move one cutoff through $T$, and in the second move one through $T^*$. For clarity, one error is $\IP{g}{[\vph,T]\diff x}$. On multiplying $x$ first by a cutoff equal to one on a larger neighborhood, this is $O(h^{2m})$ by \eqref{eq:comm} and the two $H^{-\ell}$ bounds. The remaining input is separated from the support of $g$ even after translation. Moving its difference onto the smooth kernel gives $O(h)$ in $H^\ell$ after a local cutoff, hence $O(h^{1+m})$ in the pairing. The other error has the same bound, with $u$ in place of $x$.
+
+Insert \eqref{eq:R} in \eqref{eq:local}. By \eqref{eq:garding} and the bound on $\|g\|_{-\ell}$,
+\[
+ L_h\ge 2c\|g\|_{-\na}^2-C h^{2m}-C\|g\|_{-\na}h^m,\qquad
+ \|j\|_{-\na}\le C\big(\|g\|_{-\na}+h^m\big).
+\]
+The second estimate uses the Hölder multiplier bound. Take $\theta$ in \eqref{eq:pair} small and fixed and absorb the terms involving $\|g\|_{-\na}$ by the quadratic lower bound. This yields \eqref{eq:swapest}.
+\end{proof}
+
+
+\section{Why a single rate fails}\label{sec:rigidity}
+
+\begin{theorem}\label{th:mix}
+Every nonzero optimizing mixture at $\sa$ has continuous mean rate $u$ and mean input $x$ on $(0,1)$, up to null sets. Let
+\[
+ U(t)=\int_0^t u(r)\,\dd r
+\]
+be its mean inventory. Each global maximum or minimum with $U(\tp)\ne0$ lies in an open interval on which both opposite rates in \eqref{eq:chord} are used with strictly positive fractions almost everywhere. The fractions have continuous representatives there.
+\end{theorem}
+
+\begin{proof}
+At a unique minimizing rate in \eqref{eq:H} continuity of both means at that point follows by compactness. All minimizers at nearby parameters must approach the unique one. At a tie use Proposition~\ref{prop:swap} with $D=0$. For $z=\vph u$ or $\vph x$, moving the difference to include the cutoff changes the estimate by at most $C h$ in norm. On a frequency band $M\le|\xi|\le2M$, take $h=1/M$. The factor $|e^{ih\xi}-1|$ is bounded below there. We obtain
+\begin{equation}
+  \int_{M\le|\xi|\le2M}|\widehat z(\xi)|^2\,\dd\xi
+       \le C M^{\alpha-2m}.
+  \label{eq:band}
+\end{equation}
+Summing the dyadic bands with Sobolev weights shows that local $H^\beta$ regularity improves to every
+\[
+ \beta'<\min(1-\alpha/2,\ \beta+\alpha/2).
+\]
+Starting at zero and taking successively smaller interior cutoffs, finitely many steps give $\beta'>1/2$, because $\alpha<1$. Fourier inversion then gives continuity. The representatives on overlapping intervals agree, and the unique-minimizer argument applies also at their limit points where the minimum is unique.
+
+At a nonzero global maximum, $\tp$ is interior, $u(\tp)=0$, and
+\begin{align}
+ b(\tp)={}&(1-\tp)^{\alpha-1}\big(U(1)-U(\tp)\big)\notag\\
+ &+(1-\alpha)\int_\tp^1 (r-\tp)^{\alpha-2}
+                   \big(U(r)-U(\tp)\big)\,\dd r <0 .
+ \label{eq:extremum}
+\end{align}
+This follows by parts, with a vanishing lower endpoint term because $U$ is Lipschitz. The first term is strictly negative since the inventory closes. At a nonzero global minimum the sign reverses. Consequently zero cannot minimize \eqref{eq:H} at either type of extremum. The continuous pair $(u,x)$ belongs at every time to the convex hull of $(v,f(v))$ over the minimizing rates, by compactness and passage from the full-measure set where the support condition holds. At $\tp$ a zero first coordinate therefore requires two rates of opposite signs. In a neighborhood the continuous fraction
+\[
+    \frac{u-v_-}{v_+-v_-}
+\]
+stays strictly between zero and one. At almost every time both rates must occur, proving the claim.
+\end{proof}
+
+Such an extremum always exists. If $U$ vanished identically, then $P=0$, contradicting positivity of the optimal quotient. A deterministic optimizer is therefore impossible. The same argument excludes equality $\sn=\sa$ for any fixed $n$, since by Lemma~\ref{lem:compact} equality would give an optimizer supported on one half-line almost everywhere.
+
+\subsection{What survives time aggregation}
+For every instantaneous trade the rate and its impact input have the same sign. The following implication for recorded averages goes in the other direction.
+
+\begin{corollary}\label{cor:opposite}
+There exist a fixed dyadic partition of the horizon, $c_0>0$ and $\eps_0>0$ depending only on $\alpha,\delta$ with the following property. Every deterministic trip with $P/(A+B)>\sa-\eps_0$ has a cell $J$ on this partition with
+\begin{equation}
+       \left(\int_J v\right)\left(\int_J f(v)\right)
+                      \le -c_0 B\int_0^1 |v|^\delta .
+       \label{eq:oppsign}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+First consider an optimal mixture with a positive global maximum of $U$. At the last such maximum, \eqref{eq:extremum} gives $b<0$. Write $v_+=r$ and $v_-=-q$ with $r,q>0$ there. The positive branch satisfies $\delta |b|r^{\delta-1}=2sr+s+a$. For $0<t\le r$ this implies $|b|t^{\delta-1}>a$, so $H(-t)>0$. As the other minimum is negative, $q>r$. At mean speed zero the input is therefore
+\[
+          x=\frac{q r^\delta-r q^\delta}{r+q}>0.
+\]
+Immediately to the right, $x$ stays positive. Since this is the last maximum, $u$ takes strictly negative values arbitrarily close on that side. Continuity gives an interval throughout which $u<0<x$. For a negative global minimum reverse the signs. At least one of the two cases applies.
+
+For the uniform statement first use optimizers at the maximizing scale. If no dyadic depth worked for all of them, choose for every depth $j$ an optimizer with no opposite-sign cell there. Pass to a limiting optimizer by Lemma~\ref{lem:compact}. On a closed subinterval of positive length inside its two-rate region, $u$ and $x$ have strict opposite signs. The convergence of both means there is uniform on a smaller subinterval. Indeed the two branches persist by Lemma~\ref{lem:H}. Starting from the common bounds there, the iteration in \eqref{eq:band} uses only uniform constants on successive interior intervals: the field estimates, multiplier bounds and first derivatives in \eqref{eq:R} are uniform at every step. A common $H^{\beta'}$ bound with $\beta'>1/2$ gives equicontinuity by Fourier inversion and Cauchy--Schwarz. Weak convergence identifies the limit. At large $j$ a whole cell lies inside this smaller interval, a contradiction.
+
+Fix the resulting partition. If the stated quantitative assertion failed, take trips with quotients tending to $\sa$ and with no cell satisfying \eqref{eq:oppsign} for $c_0$ tending to zero. Rescale to the maximizing scale, which preserves that inequality and can only raise the quotient. Pass to a limiting optimizer. Cell integrals converge by weak convergence and the factors on the right stay bounded. This contradicts the strict opposite signs on one of its cells.
+\end{proof}
+
+Thus a sufficiently severe stress test of the model has a detectable signature even at a fixed, coarser frequency. One needs the two separately accumulated series to see it. Applying $f$ to the net order in each interval erases the signature by construction.
+
+\subsection{A lower bound on changes of direction}
+Suppose for a contradiction that along some sequence $n\to\infty$, $n^\alpha(\sa-\sn)\to0$. Choose optimizers at $\sn$ with the maximizing scale. Take the convergent subsequence from Lemmas~\ref{lem:compact} and \ref{lem:H}. Their defect at $\sa$ is
+\[
+ D_n=(\sa-\sn)(A_n+B_n)=o(n^{-\alpha}).
+\]
+On a fixed smaller interval $I$ in the mixing interval of the limit, both limiting branch values of $H_t$ are strictly negative, uniformly in $t$. For large $n$ the same holds for the nearby branches, and the constrained means $u_n$ must equal one of $v_{+,n},v_{-,n}$ almost everywhere in $I$. The two rates are uniformly $C^\alpha$ and converge uniformly to their limiting branches. Their selection changes at most $n$ times there. Meanwhile $u$ stays a positive distance from both branches on a smaller closed interval.
+
+Choose a cutoff $\vph$ in $I$ equal to one on that closed interval of positive length. We claim that $z_n=\vph u_n$ converges \emph{strongly} in $L^2$ to $\vph u$. For large dyadic $M$, \eqref{eq:swapest} with $\beta=0$ and the band argument give
+\begin{equation}
+ \int_{M\le|\xi|\le 2M}|\widehat z_n|^2
+    \le C\big(M^\alpha D_n+M^{-\alpha}\big).
+ \label{eq:middle}
+\end{equation}
+Sum from a fixed large dyadic $L$ through $Rn$, with $R>1$ fixed. The sum is bounded by $C((Rn)^\alpha D_n+L^{-\alpha})$.
+
+For higher frequencies, $t$ and $t+h$ can lie on opposite sides of a sign break only on a set of length at most $nh$. Else the Hölder bound applies to the same branch. Including the smooth cutoff,
+\[
+    \|\diff z_n\|_0^2\le C(nh+h^{2\alpha}).
+\]
+Average over $0<h<1/(Rn)$. On $|\xi|\ge Rn$ the average of $|e^{ih\xi}-1|^2$ is bounded below by a positive constant, since $2-2\sin y/y$ is bounded away from zero for $|y|\ge1$. Thus the high-frequency mass is at most $C(R^{-1}+(Rn)^{-2\alpha})$. At bounded frequencies the Fourier transforms converge pointwise by weak convergence and are uniformly bounded by the $L^1$ norms. Taking $n\to\infty$ and then $L,R\to\infty$ proves the claim by Plancherel. This is impossible since on the closed interval each $u_n$ stays a uniform positive distance from $u$. We have proved the lower bound in \eqref{eq:gap}.
+
+\section{One rate per clock tick}\label{sec:grid}
+The reverse inequality requires discretizing \emph{both} moments that enter the price. Replacing each cell by its mean rate can destroy the input to later cells. Matching only the mean input can leave a large net position. We record the elementary selection argument used to approximate the four coordinates together. It is the floating-variable method of Bárány and Grinberg \cite{bg}.
+
+\begin{lemma}\label{lem:round}
+Let $y_i$ belong to the convex hull of a compact set $E_i$ in a common ball of radius $R$ in $\R^d$, for $1\le i\le n$. There are $z_i\in E_i$ with
+\[
+    \max_{k\le n}\left|\sum_{i=1}^k(z_i-y_i)\right|\le 2dR .
+\]
+\end{lemma}
+\begin{proof}
+Give each $y_i$ a finite representation. Process the sets in order, leaving any choices already reduced to singletons fixed. After adding the next representation, if more than $d$ indices remain fractional, pick two positive-weight points at each such index. Their difference vectors are linearly dependent. Transfer weight within each pair in proportions given by a dependence, preserving the total vector sum, until some weight vanishes. Repeat until at most $d$ indices remain fractional. After the last step choose arbitrarily from the remaining supports. When prefix $k$ was processed its sum was exact. Only the at most $d$ indices then fractional in it could change later, each by at most $2R$.
+\end{proof}
+
+Apply Lemma~\ref{lem:round} to the cell means \eqref{eq:four} of a bounded optimal mixture, with $d=4$ and the sets formed by all rates in its common bound. The step rates so obtained have errors in all four primitives bounded uniformly by $C/n$, including partial cells. The net position is consequently $O(1/n)$. The two one-sided volumes are determined by the first and fourth coordinates and converge to $B/2>0$. Multiply positive rates by the ratio of the two volumes as in Lemma~\ref{lem:compact}. It is $1+O(1/n)$. Positive homogeneity of each coordinate on that half-line preserves the four bounds.
+
+If $w$ is uniformly bounded with $\|\int_0^\cdot w\|_\infty\le C/n$, then
+\begin{equation}
+  \|Kw\|_\infty+\|K^*w\|_\infty\le C' n^{-\alpha}.
+  \label{eq:prim}
+\end{equation}
+Integrate absolutely over distances below $1/n$, at cost at most $\|w\|_\infty n^{-\alpha}/\alpha$. On the rest integrate by parts, using the primitive bound and the total variation of the kernel there, at most $n^{1-\alpha}$. For the step means $u_n,x_n$, expand the profit error as
+\[
+ P_n-P=-\IP{u_n}{K(x_n-x)}-\IP{K^*(u_n-u)}{x}.
+\]
+Both terms are $O(n^{-\alpha})$ by \eqref{eq:prim}, while $A_n+B_n=A+B+O(1/n)$. This proves the upper bound in \eqref{eq:gap}. The middle inequality follows from the reversal count of a grid trip. Theorem~\ref{th:main} is proved.
+
+\section{A finite approximation with a certified tail}\label{sec:alg}
+Let $Q_n$ average over cells of length $l=1/n$. Replacing $K$ by $Q_n K Q_n$ makes the value depend only on the four cell moments. For every $1<p<\infty$,
+\begin{equation}
+ \|K-Q_n K Q_n\|_{L^p\to L^p}\le
+                 \frac{8l^\alpha}{\alpha(1+\alpha)} .
+ \label{eq:op}
+\end{equation}
+Indeed $K-Q_nK$ has row integrals of the absolute kernel bounded by $2l^\alpha/\alpha$, using the $L^1$ translation estimate from Lemma~\ref{lem:H}. For a fixed column, bound the cell average of absolute differences by integrating the shift over $[-l,l]$ and dropping the restriction that the two points lie in the same cell. This gives
+\[
+  \frac{1}{l}\int_{-l}^{l}\frac{2|h|^\alpha}{\alpha}\,\dd h
+           =\frac{4l^\alpha}{\alpha(1+\alpha)}.
+\]
+The larger bound controls the operator on all $L^p$ by Hölder's inequality and integration. Apply it also to the adjoint and use $\|Q_n\|\le1$ to obtain \eqref{eq:op}.
+
+The surrogate value over all mixtures equals the value obtained by taking one distribution constant on each cell. Averaging the distribution within cells preserves the costs and balance. On such mixtures the true and surrogate profits agree, so the value is a lower bound, monotone along refinements. If positive it is attained by the compactness proof of Lemma~\ref{lem:compact}. Lemma~\ref{lem:H}'s supporting-line argument with $Q_n K Q_n$ gives constant fields on each cell. The analysis of \eqref{eq:H} therefore reduces each distribution to at most two rates of opposite weak signs. A single rate may be represented by giving the other one zero weight. The resulting value is precisely $\rn$. If the value is zero the zero floor applies directly. Finally \eqref{eq:op}, \eqref{eq:holder} and scale optimization give \eqref{eq:finite}.
+
+For a fixed optimal mixture the approximation is strictly more accurate than the uniform bound suggests. Put $Q=Q_n$ and take the two means of one such optimum. Then
+\[
+ \IP{u}{(K-QKQ)x}
+  =\IP{(1-Q)u}{(1-Q)Kx}
+   +\IP{(1-Q)K^*Qu}{(1-Q)x}.
+\]
+The factors containing $K$ or $K^*$ are $O(n^{-\alpha})$ in $L^2$ by the one-sided estimates just proved. The other factors tend to zero in $L^2$ by density. The averaged mixture preserves $A+B$ and is feasible for the full cell problem, whose value equals $\rn$. Hence the mixed grid loses $o(n^{-\alpha})$, a strictly smaller order than even the best freely timed $n$-reversal test. This improvement has no explicit modulus in our argument.
+
+For clarity, on cell $i$ write $u_i,x_i$ for the first two means and use indices $1,\ldots,n$. Direct integration gives
+\begin{align}
+ P&=-\frac{n^{-1-\alpha}}{\alpha(1+\alpha)}
+       \sum_{i=1}^n\sum_{j=1}^i u_i x_j D_{i-j}, \label{eq:lags}\\
+ D_0&=1,\quad D_k=(k+1)^{1+\alpha}-2k^{1+\alpha}+(k-1)^{1+\alpha}
+       \quad(k\ge1).\nonumber
+\end{align}
+For rational exponents these are algebraic coefficients. Positive fractional powers of nonnegative rates can be represented by nonnegative auxiliary roots. The set of attainable quotients with positive denominator is semialgebraic by projection, so the finite supremum with zero floor is algebraic and can be isolated by real quantifier elimination. Given an error tolerance, choose $n$ to bound \eqref{eq:finite} by half the tolerance and isolate $\rn$ to the remaining half. This procedure specifies the exact real value by nested enclosures if we intersect the successive intervals. Its worst-case cost is high. The calculation below only evaluates feasible points in \eqref{eq:lags}.
+
+
+\section{The value of a window with open inventory}\label{sec:open}
+We now bound the critical cost without solving a high-dimensional optimization. The difficulty is visible even if a round trip has only two pieces. Cut at the reversal. Each piece has a nonzero net volume, so the sharp permanent \emph{round-trip} estimate says nothing about either piece on its own. We first solve the problem with no volume constraint and no terminal value for leftover inventory.
+
+Replace $K$ by integration from time zero, keeping $0<\delta<1$. Let $\sop$ denote the supremum of $P/(A+B)$ on the unit interval with no balance constraint and write $\scl$ for its balanced counterpart. To compute $\sop$, put $m=1/\delta$, write $x=f(v)$ and set $Y(t)=\int_0^t x$. The rate is $v=\sgn(x)|x|^m$. With cost coefficient one, the instantaneous saving net of costs is
+\[
+ L(y,x)=-y\,\sgn(x)|x|^m-|x|^{2m}-|x|^m .
+\]
+Changing the time horizon from one to $T$ multiplies $\sop$ by $T$. Thus the shortest break-even horizon at coefficient one, over nonzero paths, will give $1/\sop$.
+
+For $h>0$ define two functions on $y\ge0$,
+\begin{align}
+ p_+(y,h)&=\min_{a>0}\big\{(y+1)a^{m-1}+a^{2m-1}+h/a\big\},\notag\\
+ p_-(y,h)&=\max_{b>0}\big\{(y-1)b^{m-1}-b^{2m-1}-h/b\big\}.
+ \label{eq:p}
+\end{align}
+These are the exact endpoints of the interval of slopes $p$ satisfying
+\begin{equation}
+                L(y,x)+p x\le h\qquad\text{for all }x\in\R .
+ \label{eq:storage}
+\end{equation}
+Indeed, divide separately by positive and negative $x$. Denote the optimizing magnitudes in \eqref{eq:p} by $a(y,h),b(y,h)$. Let $M(h)$ be the unique intersection of the two slope curves, and $Y_0(h)=1+2\sqrt h$. Define the area
+\begin{equation}
+ \mathcal D(h)=\int_0^{M(h)}p_+(y,h)\,\dd y
+      -\int_{Y_0(h)}^{M(h)}p_-(y,h)\,\dd y .
+ \label{eq:area}
+\end{equation}
+
+\begin{theorem}\label{th:open}
+For all $0<\delta<1$ the open permanent problem has the exact solution
+\begin{equation}
+             \sop=\max_{h>0}\frac{h}{\mathcal D(h)} .
+ \label{eq:open}
+\end{equation}
+One maximizing path has one reversal. For square-root impact,
+\[
+         0.048452410683<\sop<0.048452410684 .
+\]
+\end{theorem}
+
+\begin{proof}
+The first-order conditions in \eqref{eq:p} are
+\begin{align}
+ h&=(m-1)(1+y)a^m+(2m-1)a^{2m},\notag\\
+ h&=(m-1)(1-y)b^m+(2m-1)b^{2m}.
+ \label{eq:abopen}
+\end{align}
+Each quadratic in the $m$th power has a unique positive solution. For $y>0$ we have $b>a$, so $\partial_y p_-=b^{m-1}>\partial_y p_+=a^{m-1}$. At zero $p_+>0>p_-$. For large $y$, $p_-$ grows at least linearly by testing $b=1$, whereas $p_+$ grows sublinearly by taking $a=y^{-1/m}$. Thus the curves meet once, and \eqref{eq:storage} is feasible on $[0,M(h)]$. The zero of $p_-$ occurs at $Y_0$ by solving $y-1=\min_{b>0}(b^m+h/b^m)$. This gives $Y_0<M$. Since $\partial_h p_+=1/a$ and $\partial_h p_-=-1/b$, $M$ is smooth and strictly increasing. It tends to infinity with $h$ and tends to one as $h\downarrow0$, because for any fixed $y>1$ the upper slope tends to zero and the lower slope has a positive limit.
+
+A path can be reflected to make $Y\ge0$ without changing its saving. Replace $Y$ by $|Y|$ and $x$ by the derivative of $|Y|$, which equals $\sgn(Y)x$ almost everywhere since $Y'=0$ almost everywhere on its zero set. If $\max Y\le1$ then $L$ is strictly negative whenever $x\ne0$. Otherwise choose $h$ with $M(h)=\max Y$. Up to the first visit to $M$ use $p_+$ in \eqref{eq:storage}, and afterwards use $p_-$. Integrating the slopes against $Y'$ gives
+\begin{align*}
+ \int_0^T L(Y,x)\,\dd t
+ &\le hT-\int_0^M p_+(y,h)\,\dd y
+             +\int_{Y(T)}^M p_-(y,h)\,\dd y\\
+ &\le hT-\mathcal D(h).
+\end{align*}
+The last integral is largest at $Y(T)=Y_0$. The path may have turned many times before or after the maximum. Each intervening return to the same value of $Y$ makes zero contribution to the integral of the chosen slope.
+
+The minimum of $\mathcal D(h)/h$ lies in the interior. Indeed $\mathcal D\ge\int_0^{Y_0} p_+$ since $p_+\ge p_-$ up to $M$. In $p_+$ keep $a^{m-1}+h/a$ to obtain a lower bound $c h^{1-1/m}$ at small $h$, and keep $a^{2m-1}+h/a$ to get $c' h^{1-1/(2m)}$ at large $h$. Multiplication by $Y_0$ shows divergence of $\mathcal D/h$ at both ends.
+
+At a minimizer, $\mathcal D'(h)=\mathcal D(h)/h$. Endpoint terms cancel in differentiating \eqref{eq:area}, so
+\begin{equation}
+ \mathcal D'(h)=\int_0^M\frac{\dd y}{a(y,h)}
+              +\int_{Y_0}^{M}\frac{\dd y}{b(y,h)} .
+ \label{eq:time}
+\end{equation}
+The right side is exactly the time needed to ascend from zero to $M$ with $Y'=a$ and descend from $M$ to $Y_0$ with $Y'=-b$. This path realizes equality throughout. Its saving is zero at the minimizing horizon. Rescale time to one to get \eqref{eq:open}. The numerical enclosure follows from the calculation below.
+\end{proof}
+
+\subsection{An algebraic certificate for square-root impact}\label{sec:openalg}
+For $m=2$, let $a,b$ now denote the two speeds in the $Y$ coordinate at the intersection, and $A_0,B_0$ their respective values at the initial and final points of the path. Along the ascent and descent, using $t$ here as a positive speed variable, \eqref{eq:abopen} gives
+\[
+\begin{array}{c@{\qquad}cc}
+ &y&p\\[2pt]\midrule
+ \text{ascent}& h/t^2-1-3t^2&2h/t-2t^3\\
+ \text{descent}&1+3t^2-h/t^2&2t^3-2h/t
+\end{array}
+\]
+Equating slopes gives $h=ab(a^2-ab+b^2)$. Equating heights next gives, for $z=a/b$,
+\begin{equation}
+ d=z(1-z+z^2),\qquad
+ \ell=\frac{(1+z^2)(1-4z+z^2)}{2z},\qquad
+ b=\ell^{-1/2},\quad h=b^4d .
+ \label{eq:z}
+\end{equation}
+The range is $0<z<2-\sqrt3$. On it $d$ increases and $\ell$ decreases from infinity to zero, so the parametrization covers all $h>0$. The endpoint ratios are
+\[
+ r=\frac{A_0}{b}=\left(\frac{2d}{\ell+\sqrt{\ell^2+12d}}\right)^{1/2},
+ \qquad w=\frac{B_0}{b}=d^{1/4}.
+\]
+For a function $F$ of speed ratio write $[F]=F(z)-F(r)-F(1)+F(w)$. Define
+\begin{equation}
+ E(t)=\frac{4d}{3t^3}-8t+\frac{12t^5}{5d},\qquad
+ Q(t)=\frac{2d}{3t^3}-2t+\frac{12t^5}{5d}.
+ \label{eq:EQ}
+\end{equation}
+On either branch a primitive of $p\,\dd y$ in speed coordinates is $4h^2/(3t^3)-8ht+12t^5/5$. In \eqref{eq:time} the corresponding time integral uses $6t-2h/(3t^3)$ with speed decreasing. Substitution gives
+\[
+    \mathcal D/h=b[E],\qquad
+    \mathcal D/h-\mathcal D'=b[Q].
+\]
+Consequently every maximizing ratio satisfies $[Q]=0$ and yields $\sop=\sqrt\ell/[E]$.
+
+The attached integer calculation encloses all such maximizers. For $z\le1/10$ we have $h<1/100$ and $\mathcal D/h\ge 2Y_0/\sqrt h>24$, using $a+h/a\ge 2\sqrt h$ in \eqref{eq:p}. Already $z=21/100$ gives a quotient above $0.048$. Bisect $[0.1,0.268]$, which contains the remainder. In each box intersect the enclosure of $\ell$ with $[0,\infty)$, discarding empty intersections. Discard a box if the interval evaluation of $[Q]$ misses zero. At widths at most $10^{-19}$ evaluate $\sqrt\ell/[E]$ on each surviving box. With endpoints rounded outwards to multiples of $10^{-38}$, the program visits 957 boxes and retains eight. Together they enclose the maximizing $z$ between $0.211487978240821$ and $0.211487978240822$ and give the asserted bound on $\sop$. This calculation requires no uniqueness assumption about stationary points.
+
+
+\section{A certified interval for the transient example}\label{sec:transient}
+
+\subsection{An upper bound by overlapping windows}
+Here is a general consequence of the free terminal condition. Let $G$ be a nonnegative decreasing convex kernel, integrable on $(0,1)$ and twice continuously differentiable on $(0,1]$. For $t>0$,
+\begin{equation}
+ G(t)=G(1)+\int_{(0,1]} (1-t/L)_+\,\nu(\dd L),
+ \quad \nu(\dd L)=L G''(L)\,\dd L-G'(1)\,\delta_1(\dd L) ,
+ \label{eq:win}
+\end{equation}
+where $\delta_1$ is a unit mass. This is Taylor's formula about one with integral remainder. Define $s(G)$ by the round-trip quotient with causal kernel $G$ and the same $f$ and costs.
+
+\begin{proposition}\label{prop:win}
+With the permanent coefficients above,
+\[
+ s(G)\le G(1)\scl+\sop\sup_{0\le t\le1}
+                 \int_0^1\big(G(|t-r|)-G(1)\big)\,\dd r .
+\]
+\end{proposition}
+\begin{proof}
+For a window $W_y=[y,y+L]\cap[0,1]$, write $P_1(W_y)$ for the permanent profit of its restricted path, counting pairs with both times in the window. Given $r<t$, the set of origins $y$ with $r,t\in W_y$ has length $(L-(t-r))_+$. The profit for the triangular kernel is therefore $\int_\R P_1(W_y)\,\dd y/L$. Theorem~\ref{th:open} gives
+\[
+ P_1(W_y)\le\sop |W_y|\int_{W_y} (v^2+|v|)\,\dd t .
+\]
+A second application of the same overlap identity shows that the weight on the cost at $t$ is $\sop\int_0^1(1-|t-r|/L)_+\,\dd r$. Integrating in $L$ gives the second term of the bound. The constant part of \eqref{eq:win} uses the balanced inequality on the full horizon. Absolute convergence follows by applying the $L^1$ convolution bound to $|v|,|f(v)|$ with kernel $G$.
+\end{proof}
+
+For $G(t)=t^{\alpha-1}$ the supremum occurs at the midpoint and equals $2^{1-\alpha}/\alpha-1$. Thus for the square-root example
+\begin{equation}
+  \sa\le\scl+\left(\frac{4\sqrt[4]2}{3}-1\right)\sop <0.06893707,
+ \label{eq:apply}
+\end{equation}
+using $\scl<0.040562869285$ from \cite[Proposition 3 and Appendix A]{ritter}. The factor $1/2$ in converting Ritter's constant to $\scl$ is essential. The result there applies to continuous paths and extends by density. Replacing $\scl$ by $\sop$ gives the bound $0.076827$ independently of the prior numerical certificate.
+
+\subsection{A lower bound from two rates per cell}
+The file \texttt{cells.csv} contains three integers $a_i,b_i,p_i$ for each of $n=4096$ equal intervals. Put $S=10^8$. Use the two rates $(a_i/S)^2$ and $-(b_i/S)^2$ with positive-side fraction $p_i/S$. Correct just the fraction in cell 4007, counting from one, by adding
+\[
+        \frac{303540246551930938}{1046165090195520000000000}.
+\]
+This adjustment, below $10^{-6}$, sets total volume exactly to zero. It is the negative of the sum of the unadjusted cell mean rates divided by the difference of the rates in that cell.
+
+The search used a smooth objective in the magnitudes of the two square roots and the fractions, with the negative rates rescaled to balance volume. We started on 32 cells, doubled the resolution successively and rounded the final candidate. The lower bound uses only the supplied integers. The first check evaluates \eqref{eq:lags} by collecting the coefficient of each $k^{7/4}$ before rounding. For $D=10^{38}$ the integer
+\[
+    q_k=\left\lfloor\sqrt{\left\lfloor\sqrt{k^7D^4}\right\rfloor}\right\rfloor
+\]
+gives $q_k/D\le k^{7/4}<(q_k+1)/D$. The sign of each combined coefficient determines which endpoint enters the lower bound. Bounding $\sqrt{AB}$ by integer square roots then gives
+\begin{equation}
+    0.024263548050024
+    <\frac{P}{2\sqrt{AB}}<0.024263548050025 .
+    \label{eq:witness}
+\end{equation}
+Apply Lemma~\ref{lem:compact} and the scale reduction to obtain the strict lower bound in \eqref{eq:numerical} for continuous round trips. This finishes the proof of Theorem~\ref{th:bounds}.
+
+\subsection{Holding the inventory path fixed}
+The mean of this candidate changes sign once. Its impact input changes sign much later. Over 842 consecutive cells the portfolio shrinks while the order flow still contributes a positive input to the price. Figure~\ref{fig:rates} shows the separation.
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=13.5cm,y=2.36cm,font=\small]
+\draw[fill=black!7,draw=none] (2702/4096,-.94) rectangle (3544/4096,1.63);
+\draw[thin,gray] (0,0)--(1,0);
+\draw[thin] (0,-.94)--(0,1.63) (0,-.94)--(1,-.94);
+\foreach \y in {-0.5,0,0.5,1,1.5} {
+ \draw (0,\y)--(-.006,\y) node[left] {\y};
+}
+\foreach \x/\lab in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1} {
+ \draw (\x,-.94)--(\x,-.99) node[below] {\lab};
+}
+\input{moments.tex}
+\node at (.5,-1.32) {Time};
+\draw[line width=.8pt] (.205,1.39)--(.27,1.39);
+\node[anchor=west] at (.278,1.39) {Mean rate $u$};
+\draw[line width=.8pt,dashed] (.205,1.12)--(.27,1.12);
+\node[anchor=west] at (.278,1.12) {Mean input $x$};
+\node[align=center] at (.762,1.08) {$u<0$\\$x>0$};
+\end{tikzpicture}
+\caption{A feasible two-rate test at $n=4096$. The shaded span covers cells 2703 through 3544. Lines interpolate selected cell centers for legibility. The signs and costs use all cells.}
+\label{fig:rates}
+\end{figure}
+
+A simple check isolates the price effect. In each cell execute just its mean rate, keeping the same inventory at every cell boundary. The input becomes $f(u_i)$ in place of $x_i$. The original gross saving $P$ is between $0.010340290608$ and $0.010340290609$. At the same inventory path on this grid the single-rate saving is between $-0.006649861092$ and $-0.006649861091$. Time aggregation reverses the sign before either cost is imposed. This is a property of the specified candidate. Corollary~\ref{cor:opposite} establishes the sign discrepancy between the two \emph{inputs} for all sufficiently near-optimal tests, without asserting that the saving itself must change sign in every case.
+
+\Needspace{9\baselineskip}
+Table~\ref{tab:grid} instead preserves the two rates available at each time before a final volume adjustment. For each new cell read the candidate at its midpoint, taking the right cell at a boundary. Round the running sum of the positive-side fractions to the nearest integer, with halves rounded up. Use the positive rate when this integer increases and the negative rate otherwise. Multiply all negative rates by the ratio of positive to absolute negative volume to balance the trip. Each row exhibits an attainable quotient. They do not measure the unknown gaps of the optimal finite-grid values. In particular Theorem~\ref{th:main} makes no claim that this simple rounding scheme is asymptotically optimal.
+
+\begin{table}[!ht]
+\centering
+\caption{Deterministic trips from cumulative rounding}
+\label{tab:grid}
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+Cells & Reversals & \multicolumn{2}{c}{Bounds on $P/(2\sqrt{AB})$}\\
+\cmidrule(l){3-4}
+ & & Lower & Upper\\
+\midrule
+\gridrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second program evaluates lag sums by integer polynomial multiplication and bounds each kernel weight before summing. It also encloses the signed square roots of the single rates. The two implementations have a common origin and different arithmetic. Their role is to check the finite calculations. The exchange estimate and its regularity argument are analytic proofs.
+
+\section{Implications for model tests}
+The model permits unrestricted subdivision in time. A system that aggregates buys and sells before applying a concave impact function can eliminate a source of positive modeled profit. A system that retains separate impact inputs but tests only a bounded number of reversals has a different limitation. Even allowing arbitrary rates within each direction leaves a positive gap at the critical fee. At fixed exponents, increasing the resolution of a uniform grid provides the right order of improvement.
+
+The time scale matters for interpretation. Neither the power law at arbitrarily small lags nor the flat fee per reversal in Corollary~\ref{cor:fee} has been estimated here. The calculation concerns internal consistency of a continuous-time model. If a venue or simulator specifies an actual decision grid, the appropriate threshold is that of the grid. A remaining quantitative question is whether the scaled grid and reversal gaps converge and, if they do, how their leading constants depend on the speed distribution in the mixing interval.
+
+\section*{Acknowledgment}
+Zirun Nie proposed a program of reproducible research in finance. Astra, an OpenAI Codex assistant, selected this question, developed the model analysis and proofs, constructed the numerical example, wrote and ran the checks, and drafted and revised the paper. The numerical inputs are generated from the model. No market observations enter the calculations.
+
+\Needspace{19\baselineskip}
+\begingroup
+\begin{thebibliography}{9}
+\bibitem{bg}
+I. Bárány and V. S. Grinberg,
+\href{https://doi.org/10.1016/0024-3795(81)90085-9}{On some combinatorial questions in finite-dimensional spaces},
+\emph{Linear Algebra and its Applications} 41 (1981), 1--9.
+
+\bibitem{cgl}
+G. Curato, J. Gatheral and F. Lillo,
+\href{https://arxiv.org/abs/1412.4839}{Optimal execution with nonlinear transient market impact},
+arXiv:1412.4839, 2014.
+
+\bibitem{gatheral}
+J. Gatheral,
+\href{https://doi.org/10.1080/14697680903373692}{No-dynamic-arbitrage and market impact},
+\emph{Quantitative Finance} 10 (2010), 749--759.
+
+\bibitem{lee}
+M. Lee,
+\href{https://arxiv.org/abs/2609.02447}{Price manipulation in nonlinear transient impact models: Rigidity before memory and complete positivity after memory},
+arXiv:2609.02447, 2026.
+
+\bibitem{ritter}
+G. Ritter,
+\href{https://doi.org/10.3390/investment1010002}{Price manipulation theorems for nonlinear transient impact models},
+\emph{Investment} 1(1) (2026), Article 2.
+
+\bibitem{sha}
+Z. Sha,
+\href{https://github.com/Steven-AgN3/market-impact-bounds}{Bounds on a slippage threshold for transient square-root impact},
+manuscript and Lean verification, accessed December 14, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
