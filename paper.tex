@@ -1,5 +1,5 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,booktabs,array,needspace}
 \usepackage{tikz}
@@ -7,13 +7,7 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -45,17 +39,21 @@
 \setlength{\abovedisplayskip}{6bp}
 \setlength{\belowdisplayskip}{6bp}
 \hypersetup{pdftitle={Order reversals at the boundary of price manipulation},pdfauthor={Zirun Nie}}
-
 \input{grid.tex}
 \input{localrows.tex}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Order reversals at the boundary\\[2pt] of price manipulation\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Order reversals at the boundary\\ of price manipulation\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 15 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 How much does a fixed trading clock conceal in a test for price manipulation? We study signed power impact of order $0<\delta<1$, decay $t^{\alpha-1}$ with $0<\alpha<1$, and a common charge on turnover and integrated squared speed. Restricting a round trip to $n$ changes of direction lowers the critical charge by $L_{\rm rev} n^{-\alpha}+o(n^{-\alpha})$. Using $n$ equal time steps gives the same expansion with a strictly larger coefficient $L_{\rm grid}$. We give variational formulas for both coefficients and identify the limiting spacing of orders. At the unrestricted boundary every nonzero ordinary trip loses money. An optimizing distribution mixes buys and sells near each nonzero global inventory extremum. Averaging these distributions locally isolates a positive quadratic loss, even though the original impact cost is nonlinear and causal. For Ritter's square-root example with decay $t^{-1/4}$ we obtain $0.02426354<s_*<0.06893707$ by combining a certified trading schedule with a sharp permanent-impact inequality for open inventory.
 
@@ -1248,4 +1246,3 @@ A. van Enter, H. Koivusalo and J. Miękisz,
 \end{thebibliography}
 \endgroup
 \end{document}
-
