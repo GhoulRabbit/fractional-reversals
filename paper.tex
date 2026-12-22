@@ -57,7 +57,7 @@
 \noindent\textbf{Abstract.}
 How much does a fixed trading clock conceal in a test for price manipulation? We study signed power impact of order $0<\delta<1$, decay $t^{\alpha-1}$ with $0<\alpha<1$, and a common charge on turnover and integrated squared speed. Restricting a round trip to $n$ changes of direction lowers the critical charge by $L_{\rm rev} n^{-\alpha}+o(n^{-\alpha})$. Using $n$ equal time steps gives the same expansion with a strictly larger coefficient $L_{\rm grid}$. We give variational formulas for both coefficients and identify the limiting spacing of orders. At the unrestricted boundary every nonzero ordinary trip loses money. An optimizing distribution mixes buys and sells near each nonzero global inventory extremum. Averaging these distributions locally isolates a positive quadratic loss, even though the original impact cost is nonlinear and causal. For Ritter's square-root example with decay $t^{-1/4}$ we obtain $0.02426354<s_*<0.06893707$ by combining a certified trading schedule with a sharp permanent-impact inequality for open inventory.
 
-\section{What a finite trading test can miss}\label{sec:first}
+\section{Temporal resolution in tests for price manipulation}\label{sec:first}
 A trader can buy slowly and sell quickly. With concave instantaneous impact, the small purchases move the price more per share than the large sale does. The price may also fall back while the trader is buying. How much does decay protect the model against profitable trading if the trader can change direction many times?
 
 Take a period in which a trader buys at speed one for two thirds of the time and sells at speed two for the rest. The mean trading rate is zero. Under square-root impact the mean input to the price process is $(2-\sqrt{2})/3$. Dividing the period into shorter copies of itself leaves both means unchanged and reduces the inventory fluctuations. A subsequent sale can still feel the price increase. This observation explains why fast reversals can matter. It leaves a separate question. Would some well-chosen trip with just a few reversals do as well as any faster one, once we charge for turnover and high speeds?
@@ -66,7 +66,7 @@ We show that every finite limit on reversals misses a band of profitable trips. 
 
 The choice of what to record matters too. In the 4,096-interval example in Section~\ref{sec:transient}, the trader is a net seller over part of the day while the mean input to the price is positive. Trading just the net volumes, interval by interval, turns a gross saving of $0.01034$ into a loss of $0.00665$. We prove that a discrepancy of signs is unavoidable close enough to the boundary.
 
-\subsection{The cost and its threshold}
+\subsection{Trading cost and the manipulation threshold}
 Time runs from 0 to 1. Prices and rates are normalized as in the power-law example of Ritter \cite[Section 3.4]{ritter}. A deterministic round trip is a real $v\in L^2(0,1)$ with $\int_0^1 v=0$. Write
 \begin{align}
  f(v)&=\sgn(v)|v|^\delta,\quad
@@ -114,7 +114,7 @@ Our main result, Theorem~\ref{th:constants}, determines the first-order terms in
 \]
 The coefficients are minima over the same set of unrestricted optimizing distributions. A trader with flexible timing allocates reversals across the day and chooses the lengths of each buy and sell run. On a clock even one short buy must fill a tick. At some times in \emph{every} unrestricted optimizer that constraint has a strict cost. Theorem~\ref{th:patterns} gives the resulting order patterns, and Corollary~\ref{cor:exactfee} gives the leading coefficient for the fee in Corollary~\ref{cor:fee}.
 
-\subsection{A numerical benchmark and a way to compute the boundary}
+\subsection{Numerical benchmark and boundary calculation}
 For a complementary approximation, allow the trader on each of $n$ equal cells to choose two rates of opposite weak signs and their time fractions. Average $v$ and $f(v)$ \emph{separately} before evaluating the bilinear profit, and average the two costs at the original rates. Let $\rn$ be the resulting threshold, with zero total mean volume. Section~\ref{sec:alg} explains how to interpret the fractions as limits of ordinary trips.
 
 \begin{theorem}\label{th:bounds}
@@ -183,7 +183,7 @@ For attainment first scale to $A=1$ and maximize the second quotient in \eqref{e
 The second moment bound gives tightness. Disintegrate a weak limit over its time marginal, which remains Lebesgue measure. Moments of order strictly below two are uniformly integrable. Thus $B$ converges and $u,x$ converge weakly in $L^2$, giving convergence of $P$. A fixed number of sign intervals survives the limit by taking convergent endpoints and discarding intervals of zero length. The limiting $A$ is at most one. Strict loss would strictly improve the second quotient since $B,P$ have positive limits, contrary to maximality. When the numbers of intervals grow, apply the same argument in the unrestricted class. Finally undo the normalization to use the maximizing scale. The scale factors converge to positive finite limits.
 \end{proof}
 
-\subsection{The price of balancing volume}
+\subsection{Cost of volume balance}
 For a nonzero optimal mixture at its own positive threshold $s$, define two fields
 \begin{equation}
  a=Kx+\lambda,\qquad b=K^*u,\qquad
@@ -218,7 +218,7 @@ Comparison to $v=0$ in \eqref{eq:H} yields for every supported rate
 with a common $C$ when $s$ is bounded away from zero. Starting with $u,x$ in $L^2$, the right side first gains integrability and then becomes bounded. To see the gain explicitly, when $1/p\ge\alpha$ use the convolution estimate from $L^p$ to $L^q$, $1/q=1/p-\alpha/2$, since the kernel belongs to $L^{1/(1-\alpha/2)}$. Conditional expectation bounds $u,x$ in the new space. Once $1/p<\alpha$, Hölder's inequality gives $L^\infty$. The same estimates apply to the adjoint. Finally, the $L^1$ distance between translates by $h$ of the cut-off kernel is at most $2|h|^\alpha/\alpha$ for $|h|\le 1$, by monotonicity on $(0,1)$. This proves the Hölder bound and upgrades convergence of the fields to uniform convergence.
 \end{proof}
 
-\subsection{Where two rates compete}\label{sec:two}
+\subsection{Competition between two trading rates}\label{sec:two}
 When $b=0$, \eqref{eq:H} is strictly convex. For $b\ne0$ the branch on the side opposite in sign to $b$ is strictly convex away from the origin and has a strictly negative minimum. On the side of the same sign the second derivative in the magnitude $r>0$ is
 \[
  2s-|b|\delta(1-\delta)r^{\delta-2}.
@@ -234,7 +234,7 @@ Consider an unrestricted optimum and a time at which the two minima tie. In a ne
 The identity holds also if only one rate is used. On a smaller interval the two branches stay separated from zero, $k$ is bounded below and $k,d$ are $C^\alpha$. All these statements hold uniformly for nearby fields and thresholds, including those of the optimizers with a reversal constraint. In the latter case only the permitted branch can be used at any given time in $I$.
 
 
-\section{The cost of exchanging two times}\label{sec:local}
+\section{Cost of interchanging execution times}\label{sec:local}
 The two minima in \eqref{eq:chord} by themselves say little about a limiting trading pattern. A trader could use one rate on an arbitrary measurable subset and the other on its complement. The mean speed could then jump even though the two candidate rates depend continuously on time. In this section we rule out such jumps. The same estimate will later give the lower bound on the number of reversals.
 
 Extend $u,x$ by zero and use $\diff w(t)=w(t+h)-w(t)$. Let $\vph$ be a smooth real cutoff supported strictly inside $I\subset(0,1)$, with $0\le\vph\le1$. Put
@@ -291,7 +291,7 @@ Extend $k$ positively off the interval by constant extension at the ends. For $0
 
 Choose $\alpha/2<\gamma<\alpha$ and mollify $k$ at a fixed small scale to $k_0$. Its $C^\gamma$ distance from $k$ can be made arbitrarily small uniformly, with $k_0$ still positive. By \eqref{eq:comm} the cost of replacement is at most $C\|k-k_0\|_{C^\gamma}\|w\|_{-\na}^2$. Commute one factor $\sqrt{k_0}$ past $T$ and apply \eqref{eq:pos} to $\sqrt{k_0}w$. Its $H^{-\na}$ norm controls that of $w$ uniformly by the bound for the reciprocal multiplier. The commutator costs at most $C\|w\|_{-\ell}^2$ by \eqref{eq:comm}, since $2\ell=1+\alpha$. Smooth factors in this pairing may be cut off outside a neighborhood of the support. Choosing the scale small enough proves \eqref{eq:garding}. The lower-order constant may depend on this fixed scale.
 
-\subsection{Swapping fractions of trades}
+\subsection{Partial exchanges of trades}
 For each pair $(t,t+h)$ exchange the fraction $\theta\vph(t)^2$ of the two distributions, simultaneously over all $t$, where $0<\theta<1/2$. In formulas the new distribution at $t$ is
 \[
  (1-\theta\vph(t)^2-\theta\vph(t-h)^2)\mu_t
@@ -331,7 +331,7 @@ The second estimate uses the Hölder multiplier bound. Take $\theta$ in \eqref{e
 \end{proof}
 
 
-\section{Why a single rate fails}\label{sec:rigidity}
+\section{Failure of a single trading rate}\label{sec:rigidity}
 
 \begin{theorem}\label{th:mix}
 Every nonzero optimizing mixture at $\sa$ has continuous mean rate $u$ and mean input $x$ on $(0,1)$, up to null sets. Let
@@ -370,7 +370,7 @@ stays strictly between zero and one. At almost every time both rates must occur,
 
 Such an extremum always exists. If $U$ vanished identically, then $P=0$, contradicting positivity of the optimal quotient. A deterministic optimizer is therefore impossible. The same argument excludes equality $\sn=\sa$ for any fixed $n$, since by Lemma~\ref{lem:compact} equality would give an optimizer supported on one half-line almost everywhere.
 
-\subsection{What survives time aggregation}
+\subsection{Effects of temporal aggregation}
 For every instantaneous trade the rate and its impact input have the same sign. The following implication for recorded averages goes in the other direction.
 
 \begin{corollary}\label{cor:opposite}
@@ -417,7 +417,7 @@ For higher frequencies, $t$ and $t+h$ can lie on opposite sides of a sign break 
 \]
 Average over $0<h<1/(Rn)$. On $|\xi|\ge Rn$ the average of $|e^{ih\xi}-1|^2$ is bounded below by a positive constant, since $2-2\sin y/y$ is bounded away from zero for $|y|\ge1$. Thus the high-frequency mass is at most $C(R^{-1}+(Rn)^{-2\alpha})$. At bounded frequencies the Fourier transforms converge pointwise by weak convergence and are uniformly bounded by the $L^1$ norms. Taking $n\to\infty$ and then $L,R\to\infty$ proves the claim by Plancherel. This is impossible since on the closed interval each $u_n$ stays a uniform positive distance from $u$. We have proved the lower bound in \eqref{eq:gap}.
 
-\section{One rate per clock tick}\label{sec:grid}
+\section{A single trading rate per time step}\label{sec:grid}
 The reverse inequality requires discretizing \emph{both} moments that enter the price. Replacing each cell by its mean rate can destroy the input to later cells. Matching only the mean input can leave a large net position. We record the elementary selection argument used to approximate the four coordinates together. It is the floating-variable method of Bárány and Grinberg \cite{bg}.
 
 \begin{lemma}\label{lem:round}
@@ -443,7 +443,7 @@ Integrate absolutely over distances below $1/n$, at cost at most $\|w\|_\infty n
 \]
 Both terms are $O(n^{-\alpha})$ by \eqref{eq:prim}, while $A_n+B_n=A+B+O(1/n)$. This proves the upper bound in \eqref{eq:gap}. The middle inequality follows from the reversal count of a grid trip. Theorem~\ref{th:main} is proved.
 
-\section{Two different prices of finite resolution}\label{sec:constants}
+\section{Two costs of finite temporal resolution}\label{sec:constants}
 
 Suppose that purchases occupy one third of a short interval. A clock with unit ticks can repeat $+--$. It uses two reversals in three ticks. A trader with one reversal per unit time, free to choose its date, can instead buy for $2/3$ of a tick and sell for $4/3$. Both traders get the time shares exactly right. The second trader repeats the same pair of rates every two ticks instead of three. With power-law memory, the difference in period multiplies the local loss by $(3/2)^\alpha$.
 
@@ -576,7 +576,7 @@ $|\sin(\pi jp)|/(\pi |j|)$ at frequencies $\pi j\rho$, $j\ne0$. This proves \eqr
 For $p=1/k$, $k\ge2$ an integer, the word has a single positive cell in each period of length $k$. It is itself a square wave. Hence $G(1/k)=(k/2)^\alpha R(1/k)$, including the example at the start of this section.
 
 
-\subsection{How much of the clock loss comes from wasted reversals?}
+\subsection{Contribution of redundant reversals to discretization loss}
 
 Suppose $0<p\le1/2$. The bound $G(p)\ge(2p)^{-\alpha}R(p)$ charges the clock just for the reversals it has to forgo. There is an additional loss unless $1/p$ is an integer. In fact, for a rational share in this range the word \eqref{eq:word} has single-cell positive runs. The negative runs have mean length $1/p-1$. If this is not an integer, concavity in \eqref{eq:green} is strict even after averaging many runs. More precisely, replace $\tanh(rl/2)$ on the negative runs by its piecewise linear interpolant on the integers. Jensen's inequality bounds its average by the interpolant at $1/p-1$, strictly below the original function. The coefficient $(d+p)^2$ in \eqref{eq:green}, with $d$ chosen for the equal-length comparison, is positive. The improvement is uniform for $r\in[1,2]$ and $p$ near any fixed share with nonintegral reciprocal. Rational approximation and integration give strictness there as well. Reflection treats $p\ge1/2$.
 
@@ -650,7 +650,7 @@ Write $\Omega=\Omega_\mu$. In the reversal problem let the measures placing mass
 \end{equation}
 A zero density on $\Omega$ incurs infinite cost there.
 
-\subsection{What is left after subtracting the mean}
+\subsection{Residual cost after centering}
 
 The following argument also applies to mixtures minimizing $J_{s_n}$ on a given sign partition, provided $s_n\to\sa$, they converge to $\mu\in\mathcal M$ with convergence of second moments, and their cost $D_n$ at $\sa$ is $O(n^{-\alpha})$. In this case the equality defining $D_n$ above is replaced by $D_n=J_{s_n}+(\sa-s_n)(A_n+B_n)$. We use this observation for fees per reversal.
 
@@ -695,7 +695,7 @@ On fixed frequency intervals weak convergence gives strong convergence of the Fo
 \end{proof}
 
 
-\subsection{Exchanging trades without a loss in the constant}
+\subsection{Exchanges preserving the sharp constant}
 
 The swap estimate controls the scale of the oscillations but sacrifices a constant in the lower bound. To keep the full cost of a short wave, average the local distributions themselves, keeping the time-integrated distribution unchanged. A short wave then disappears from \emph{both} inputs to the profit.
 
@@ -879,7 +879,7 @@ which tends to zero at both ends and has a unique maximum of one. Thus the compa
 \end{proof}
 
 
-\subsection{What an optimal sequence of orders looks like}\label{sec:pattern}
+\subsection{Structure of optimal order sequences}\label{sec:pattern}
 
 The schedules used in the upper bound give examples. The equality cases of the lower bound say which of their properties are forced. We describe statistics over many trades in a fixed interval, allowing local phase shifts. The passage from the large scale to distributions of small patterns is in the spirit of Alberti and Müller \cite{am}. For the connection between balanced words, rotations and lattice gases see van Enter, Koivusalo and Miękisz \cite{vkm}.
 
@@ -1184,10 +1184,8 @@ The square-root example leaves a quantitative problem open. Certifying the globa
 
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed a program of reproducible research in finance. Astra, an OpenAI Codex assistant, selected this question, developed the proofs and examples, ran the computational checks, and wrote the paper. For this revision Astra derived the leading coefficients and local order laws and checked the local costs by integer arithmetic and Fourier series. The numerical inputs are generated from the model. No market observations enter the calculations.
+I proposed a program of reproducible research in finance. Astra, an AI assistant from OpenAI, selected this question, developed the proofs and examples, ran the computational checks, and wrote the paper. For this revision Astra derived the leading coefficients and local order laws and checked the local costs by integer arithmetic and Fourier series. The numerical inputs are generated from the model. No market observations enter the calculations. \Needspace{19\baselineskip} \begingroup
 
-\Needspace{19\baselineskip}
-\begingroup
 \begin{thebibliography}{99}
 \bibitem{am}
 G. Alberti and S. Müller,

@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3.10 or later, standard library and assertion
 
 Zirun Nie proposed a program of reproducible finance research. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs and examples, wrote and ran the checks, and wrote and revised the manuscript.
 
-PDF SHA-256 `c23ec4cc5ace8693976cbae5dbe9538d41b7c34ca4536068c05ec177a4eb555a`.
+PDF SHA-256 `00bae409a922cd724ae7fbffe6e6f4e17816d6b285cb6908c9b1cabb48fd4372`.
 
 ## Citation
 
