@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/fractional-reversals/) · [TeX source](paper.tex)
 
-## How much does a fixed execution grid miss near the critical slippage threshold?
+## Discretization error near the critical slippage threshold
+
+How much does a fixed execution grid miss near the critical slippage threshold?
 
 For signed power impact with exponent 0 < δ < 1, memory t^(α−1) with 0 < α < 1 and common cost on turnover and integrated squared speed, the critical slippage threshold falls by L_rev n^(−α) + o(n^(−α)) under a budget of n reversals. A grid of n equal ticks incurs the same power law with L_grid strictly greater than L_rev. Each coefficient is the minimum of an explicit functional over the unrestricted optimizing mixtures.
 
@@ -12,7 +14,9 @@ Version 2 answers the question left open in the first version. Theorem 6.1 gives
 
 For square-root impact with decay t^(−1/4), the common slippage coefficient lies between 0.02426354 and 0.06893707 in Ritter’s normalization. The free-terminal permanent problem has a one-dimensional solution. A finite algebraic approximation with an explicit error bound specifies the transient threshold. Its exact numerical value remains open.
 
-## 瞬时冲击非线性、冲击随时间衰减时，多少滑点能排除往返交易获利？固定交易时钟会漏掉多少机会？
+## 临界滑点与固定执行网格的误差
+
+瞬时冲击非线性、冲击随时间衰减时，多少滑点能排除往返交易获利？固定交易时钟会漏掉多少机会？
 
 在同一模型里，限制买卖换向次数与限制下单时点，会让临界滑点以相同的幂次下降。新版求出两种误差的首项，证明固定时钟的首项系数严格更大，并给出自由换向时的最优时间分配和固定时钟下任意一串买卖的局部出现频率。平方根冲击基准例的临界系数介于 0.02426354 与 0.06893707 之间。数值来自模型构造。
 
@@ -28,7 +32,7 @@ Run python -I audit.py rebuilt, python -I localcost.py rebuilt and python -I wav
 
 Run `python verify.py` with Python 3.10 or later, standard library and assertions enabled. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie proposed a program of reproducible finance research. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs and examples, wrote and ran the checks, and wrote and revised the manuscript.
+I proposed a program of reproducible finance research. Astra, an AI assistant from OpenAI, selected the problem, developed the proofs and examples, wrote and ran the checks, and wrote and revised the manuscript.
 
 PDF SHA-256 `00bae409a922cd724ae7fbffe6e6f4e17816d6b285cb6908c9b1cabb48fd4372`.
 
